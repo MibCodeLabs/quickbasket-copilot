@@ -14,6 +14,6 @@
 - [x] M0.4 (S4, S5): Write `get_model()` and `store_today()` | Files: copilot/config.py | Done when: model built from settings with retries and rate limiter, no temperature, clear error when key or model name missing.
 - [x] M0.5 (S6): Write the scriptable fake chat model | Files: tests/fakes.py | Done when: scripted text, tool calls and structured objects work in `create_agent`, messages recorded, no network.
 - [x] M0.6 (S7): Write 3 setup tests and run `uv run pytest` | Files: tests/test_setup.py | Done when: data loads (25/20), fake model calls one tool, settings read from env; tests pass offline.
-- [ ] M0.7 (S3, S5): You copy `.env.example` to `.env` and fill it; I run the model check and the offline tests | Files: .env (local) | Done when: model check prints one real reply, empty key gives a clear message, `.env` is not in git status.
+- [x] M0.7 (S3, S5): You copy `.env.example` to `.env` and fill it; I run the model check and the offline tests | Files: .env (local) | Done when: model check prints one real reply, empty key gives a clear message, `.env` is not in git status.
 - [ ] M0.8: Commit and open the setup PR with the template filled; merge; set row 0 to ✅ in specs/main-spec.md | Done when: PR merged and main-spec progress updated.
 - [ ] Last: run `uv run pytest`, set the spec status to Done | Done when: all tests are green and the row-0 spec says Done.
