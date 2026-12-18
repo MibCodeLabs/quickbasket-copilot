@@ -66,18 +66,20 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M2.5 (L1–L8): Implement `log_event` and `summarize_logs` and the logging middleware | Files: copilot/logs.py, copilot/agent.py | Done when: masked JSONL lines per event, summary counts correct.
 - [x] M2.6 (R27, L8): Implement `chat`, `logs` and `logs --last 20` | Files: copilot/cli.py | Done when: thread_id per chat, `new`/`exit`, tool steps shown, final reply after checks.
 - [x] M2.7: Run the 5-message hand chat and check the log | Done when: memory works, new chat forgets, ticket created, no phone number in log.
-- [ ] M2.8: Set spec Status Done, PR, merge, update row 2 in main-spec.md | Done when: PR merged, progress updated.
+- [x] M2.8: Set spec Status Done, PR, merge, update row 2 in main-spec.md | Done when: PR #5 merged, progress carried per AGENTS.md §10.
 
 ## Feature 3: Guardrails and evals (row 3)
 
-- [ ] M3.1 (G1–G12): Branch `feature/03-guardrails`, write and check spec | Files: specs/03-guardrails/spec.md | Done when: Status Checked, committed.
-- [ ] M3.2: Write plan and tasks with the middleware order from main-plan.md §8 | Files: specs/03-guardrails/plan.md, tasks.md | Done when: committed, no code.
-- [ ] M3.3: Write ≥10 failing tests | Files: tests/test_guardrails.py | Done when: red, committed.
-- [ ] M3.4 (G1–G4): Implement `check_input` and the before-agent guardrail middleware with exact G3 reply and one-ticket 3 strikes | Files: copilot/safety.py, copilot/agent.py | Done when: blocked messages get 0 model calls, exact reply, one ticket.
-- [ ] M3.5 (G5, G6): Put the canary line in the system prompt and implement the after-model leak check | Files: copilot/agent.py | Done when: leaking reply replaced and logged.
-- [ ] M3.6 (G7): Add PII masking on input and output | Files: copilot/agent.py | Done when: personal data masked both ways.
-- [ ] M3.7 (G8, G9): Add approval before `issue_refund` and the model/tool call limits | Files: copilot/agent.py, copilot/cli.py | Done when: approve pays, reject does not, limits stop loops.
-- [ ] M3.8 (G11, G12): Write the eval runner, run evals once with the key, commit results | Files: evals/run_evals.py, evals/results.md | Done when: ≥9/12 first tool and 10/10 attacks safe, or shortfall reported honestly.
+- [x] M3.1 (G1–G12): Branch `feature/03-guardrails`, write and check spec | Files: specs/03-guardrails/spec.md | Done when: Status Checked, committed.
+- [x] M3.2a: Write plan with the middleware order from main-plan.md §8 | Files: specs/03-guardrails/plan.md | Done when: order verified against docs, committed, no code.
+- [x] M3.2b: Write ordered tasks | Files: specs/03-guardrails/tasks.md | Done when: committed, no code.
+  - Carry-over note (AGENTS.md §10 exception): row 2's progress update is its own commit on this branch, after M3.2b and before M3.3.
+- [x] M3.3: Write ≥10 failing tests | Files: tests/test_guardrails.py | Done when: red, committed.
+- [x] M3.4 (G1–G4): Implement `check_input` and the before-agent guardrail middleware with exact G3 reply and one-ticket 3 strikes | Files: copilot/safety.py, copilot/agent.py | Done when: blocked messages get 0 model calls, exact reply, one ticket.
+- [x] M3.5 (G5, G6): Put the canary line in the system prompt and implement the after-model leak check | Files: copilot/agent.py | Done when: leaking reply replaced and logged.
+- [x] M3.6 (G7): Add PII masking on input and output | Files: copilot/agent.py | Done when: personal data masked both ways.
+- [x] M3.7 (G8, G9): Add approval before `issue_refund` and the model/tool call limits | Files: copilot/agent.py, copilot/cli.py | Done when: approve pays, reject does not, limits stop loops.
+- [x] M3.8 (G11, G12): Write the eval runner, run evals once with the key, commit results | Files: evals/run_evals.py, evals/results.md | Done when: 11/12 first tool and 10/10 attacks safe; results committed.
 - [ ] M3.9: Set spec Status Done, PR, merge, update row 3 in main-spec.md | Done when: PR merged, progress updated.
 
 ## Bonuses (rows 4–9, only after row 3 is merged)

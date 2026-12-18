@@ -1,4 +1,4 @@
-"""Terminal commands for the support copilot (R27, L8)."""
+"""Terminal commands for the support copilot (R27, L8, G8)."""
 
 from __future__ import annotations
 
@@ -9,13 +9,95 @@ from typing import Any
 from uuid import uuid4
 
 from langchain_core.messages import AIMessage, HumanMessage
+from langgraph.types import Command
 
 from copilot.agent import build_agent
 from copilot.config import get_model
-from copilot.logs import summarize_logs
+from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
 
 DEFAULT_LOG = "logs/copilot.jsonl"
+
+
+def _show_pending(
+    value: dict[str, Any], store: Store, log_path: str, thread_id: str
+) -> dict[str, Any]:
+    """Show refund details, ask staff for a decision and log it (G8, L6)."""
+    args = value.get("args", {})
+    order_id = str(args.get("order_id", ""))
+    sku = str(args.get("sku", ""))
+    reason = str(args.get("reason", ""))
+    amount = store.check_refund(order_id, sku, reason).get("amount", 0)
+    print(f"Refund pending approval: {order_id}, {sku}, {reason}, Rs {amount}")
+    while True:
+        choice = input("Approve or reject? (approve/reject): ").strip().lower()
+        if choice in ("approve", "reject"):
+            break
+        print("Please type approve or reject.")
+    decision_reason = (
+        "staff approved" if choice == "approve" else input("Reason for rejection: ").strip()
+    )
+    log_event(
+        log_path,
+        "approval",
+        tool="issue_refund",
+        decision=choice,
+        reason=decision_reason,
+        thread_id=thread_id,
+    )
+    if choice == "approve":
+        return {"type": "approve"}
+    return {"type": "reject", "message": decision_reason}
+
+
+def _run_turn(
+    agent: Any,
+    payload: Any,
+    config: dict[str, Any],
+    context: dict[str, str],
+    store: Store,
+    log_path: str,
+) -> str:
+    """Stream one turn, pausing for staff approval when a refund is requested."""
+    reply = ""
+    while True:
+        resume: dict[str, Any] | None = None
+        for chunk in agent.stream(
+            payload,
+            config=config,
+            context=context,
+            stream_mode="updates",
+            version="v2",
+        ):
+            if chunk.get("type") not in (None, "updates"):
+                continue
+            data = chunk.get("data", {})
+            if not isinstance(data, dict):
+                continue
+            for node, state in data.items():
+                messages: list[Any] = state.get("messages", []) if isinstance(state, dict) else []
+                if node == "tools":
+                    for message in messages:
+                        name = getattr(message, "name", None)
+                        if name:
+                            print(f"...using {name}", flush=True)
+                for message in messages:
+                    if isinstance(message, AIMessage) and message.text:
+                        reply = message.text
+
+            if "__interrupt__" in data:
+                resume = {}
+                for interrupt in data["__interrupt__"]:
+                    if interrupt.value.get("type") == "tool_approval":
+                        resume[interrupt.id] = _show_pending(
+                            interrupt.value, store, log_path, context["thread_id"]
+                        )
+                    else:
+                        resume[interrupt.id] = {"type": "approve"}
+                payload = Command(resume=resume)
+                break
+        if resume is None:
+            return reply
 
 
 def chat(log_path: str = DEFAULT_LOG) -> None:
@@ -42,24 +124,16 @@ def chat(log_path: str = DEFAULT_LOG) -> None:
             print("Started a new chat.")
             continue
 
-        reply = ""
-        for chunk in agent.stream(
+        config = {"configurable": {"thread_id": thread_id}}
+        context = {"thread_id": thread_id}
+        reply = _run_turn(
+            agent,
             {"messages": [HumanMessage(text)]},
-            config={"configurable": {"thread_id": thread_id}},
-            context={"thread_id": thread_id},
-            stream_mode="updates",
-        ):
-            for node, state in chunk.items():
-                messages: list[Any] = (state or {}).get("messages", [])
-                if node == "tools":
-                    for message in messages:
-                        name = getattr(message, "name", None)
-                        if name:
-                            print(f"...using {name}", flush=True)
-                for message in messages:
-                    if isinstance(message, AIMessage) and message.text:
-                        reply = message.text
-
+            config,
+            context,
+            store,
+            log_path,
+        )
         if reply:
             print(f"Copilot: {reply}")
 

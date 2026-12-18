@@ -135,3 +135,5 @@ Every acceptance criterion gets its own test named `test_R…`, `test_G…`, `te
 7. Around every tool call: log `tool_call` with tool, masked args, ok and ms (L5); catch errors (R28); enforce 2 `issue_refund` calls per chat/thread (G9); pause before `issue_refund` for staff approval (G8).
 
 Verify the exact hook order against the official middleware docs before coding, and test it.
+
+- Verified 2026-12-18 against the LangChain 1.x middleware docs while writing `specs/03-guardrails/plan.md`; the order above is unchanged. Confirmed: `before_*` run first-to-last, `after_*` last-to-first, `wrap_*` nest, and `jump_to: "end"` exits early.
