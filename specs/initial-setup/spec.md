@@ -1,7 +1,7 @@
 # Spec: Initial setup (row 0)
 
 - Feature: 00 Initial setup (S1–S7, A1)
-- Status: Checked
+- Status: Done
 
 > A spec says WHAT and WHY. No code, file names or libraries here.
 
