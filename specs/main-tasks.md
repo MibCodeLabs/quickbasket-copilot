@@ -42,15 +42,17 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M0.5 (S6): Write the scriptable fake chat model | Files: tests/fakes.py | Done when: scripted text and tool calls work inside `create_agent`, structured objects work, messages are recorded, no network.
 - [x] M0.6 (S7): Write 3 setup tests and run `uv run pytest` | Files: tests/test_setup.py | Done when: data loads (25 orders, 20 products), fake model calls one tool, settings read from env; tests pass offline.
 - [x] M0.7 (S3, S5): You copy `.env.example` to `.env` and fill it; I run the model check and the offline tests | Files: .env (local) | Done when: model check prints one real reply, empty key gives a clear message, `.env` is not in git status.
-- [ ] M0.8: Commit and open the setup PR with the template filled; merge; set row 0 to ✅ in specs/main-spec.md | Done when: PR merged and main-spec progress updated.
+- [x] M0.8: Commit and open the setup PR with the template filled; merge; set row 0 to ✅ in specs/main-spec.md | Done when: PR merged and main-spec progress updated (carried per AGENTS.md §10).
 
 ## Feature 1: Store tools and privacy (row 1)
 
-- [ ] M1.1 (R1–R18): Branch `feature/01-store-tools`, copy templates, write and check the spec with real data and limits at/below/above | Files: specs/01-store-tools/spec.md | Done when: Status Checked, committed.
-- [ ] M1.2: Write plan and tasks using exact §4–6 names | Files: specs/01-store-tools/plan.md, tasks.md | Done when: committed, no code.
-- [ ] M1.3 (R1–R18): Write ≥18 failing tests named by criterion | Files: tests/test_store.py | Done when: `uv run pytest` shows new tests red, committed.
-- [ ] M1.4 (R1–R18): Implement `normalize_order_id`, `Store` and `mask_pii` | Files: copilot/store.py, copilot/safety.py | Done when: all store tests green, no model calls in store.py.
-- [ ] M1.5: Run the 6 hand-check calls from Part 7 | Files: — | Done when: each output matches, including `0300-*****67`, masked QB-1018 note, day 7 eligible and day 8 not.
+- [x] M1.1 (R1–R18): Branch `feature/01-store-tools`, copy templates, write and check the spec with real data and limits at/below/above | Files: specs/01-store-tools/spec.md | Done when: Status Checked, committed.
+- [x] M1.2a: Write plan using exact §4–6 names | Files: specs/01-store-tools/plan.md | Done when: committed, no code.
+- [x] M1.2b: Write ordered tasks | Files: specs/01-store-tools/tasks.md | Done when: committed, no code.
+  - Carry-over note (AGENTS.md §10 exception): row 0's progress update is its own commit on this branch, after M1.2b and before M1.3.
+- [x] M1.3 (R1–R18): Write ≥18 failing tests named by criterion | Files: tests/test_store.py | Done when: `uv run pytest` shows new tests red, committed.
+- [x] M1.4 (R1–R18): Implement `normalize_order_id`, `Store` and `mask_pii` | Files: copilot/store.py, copilot/safety.py | Done when: all store tests green, no model calls in store.py.
+- [x] M1.5: Run the 6 hand-check calls from Part 7 | Files: — | Done when: each output matches, including `0300-*****67`, masked QB-1018 note, day 7 eligible and day 8 not.
 - [ ] M1.6: Set spec Status Done, PR, merge, update row 1 in main-spec.md | Done when: green tests, PR merged, progress updated.
 
 ## Feature 2: Support chat agent and logs (row 2)
