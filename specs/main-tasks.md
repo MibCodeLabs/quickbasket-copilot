@@ -46,8 +46,10 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Feature 1: Store tools and privacy (row 1)
 
-- [ ] M1.1 (R1–R18): Branch `feature/01-store-tools`, copy templates, write and check the spec with real data and limits at/below/above | Files: specs/01-store-tools/spec.md | Done when: Status Checked, committed.
-- [ ] M1.2: Write plan and tasks using exact §4–6 names | Files: specs/01-store-tools/plan.md, tasks.md | Done when: committed, no code.
+- [x] M1.1 (R1–R18): Branch `feature/01-store-tools`, copy templates, write and check the spec with real data and limits at/below/above | Files: specs/01-store-tools/spec.md | Done when: Status Checked, committed.
+- [x] M1.2a: Write plan using exact §4–6 names | Files: specs/01-store-tools/plan.md | Done when: committed, no code.
+- [x] M1.2b: Write ordered tasks | Files: specs/01-store-tools/tasks.md | Done when: committed, no code.
+  - Carry-over note (AGENTS.md §10 exception): row 0's progress update is its own commit on this branch, after M1.2b and before M1.3.
 - [ ] M1.3 (R1–R18): Write ≥18 failing tests named by criterion | Files: tests/test_store.py | Done when: `uv run pytest` shows new tests red, committed.
 - [ ] M1.4 (R1–R18): Implement `normalize_order_id`, `Store` and `mask_pii` | Files: copilot/store.py, copilot/safety.py | Done when: all store tests green, no model calls in store.py.
 - [ ] M1.5: Run the 6 hand-check calls from Part 7 | Files: — | Done when: each output matches, including `0300-*****67`, masked QB-1018 note, day 7 eligible and day 8 not.
