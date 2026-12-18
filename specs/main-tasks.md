@@ -1,0 +1,84 @@
+# Tasks: Main (whole project)
+
+- Plan: specs/main-plan.md
+
+> Each task takes 30 minutes or less. Write tests before code. Tick [x] only when the check passes. Update the progress table in specs/main-spec.md only after the pull request is merged.
+
+## 0. Intent for the reading agent
+
+This is the **ordered work queue** for the whole project, derived from `specs/main-spec.md` (order, status, shared rules) and `specs/main-plan.md` (HOW). Use it one task at a time, then stop and report. The IDs are stable so they can be referenced in commits and PRs.
+
+- Tests red before code, green after. No task is complete until `uv run pytest` passes and any failures are reported honestly.
+- Tick `[x]` only when that task's **Done when** is actually true — not when code merely exists.
+- Every **Done when** implicitly includes: run the tests, confirm no guardrail was weakened, and (where a PR is involved) update `specs/main-spec.md` progress **after the PR is merged**, never before.
+- If a task's rule is unclear, read the feature spec, then the brief and data. Never invent a requirement or skip a task to save time.
+
+### Approval gates and blockers (read before starting)
+
+- Ask the user before installing any package: the uv setup (M0.3), backend packages (M6.1), and any frontend tooling (M7.1).
+- The user owns `.env` and the key (M0.7) and fills every no-AI answer-sheet section. Never ask them to paste the key into chat, and never create a model outside `config.py`.
+- Row 8 tasks (M8.1) are blocked until the user supplies a free LangSmith key and screenshots; row 9 tasks (M9.1) are blocked until the lead supplies the changed-rules card. Do not invent either; leave the tasks unticked and the rows ⛔.
+- A bonus task may start only after the preceding core row's PR is merged; M7.x depends on M6.x.
+
+## Setup (row 0)
+
+- [ ] M0.1 (S1, S2): Create specs/main-spec.md, specs/main-plan.md, specs/main-tasks.md | Files: specs/ | Done when: all three committed, no feature code.
+- [ ] M0.2 (A1): Check AGENTS.md on branch `initial_setup` against the Part 5.1 checklist | Files: AGENTS.md | Done when: no placeholder, ≥15 rules in sections 4 to 12, section 13 unchanged, no feature rules; already committed.
+- [ ] M0.3 (S1): Show the exact `uv add` commands, get approval, then create `pyproject.toml` and `uv.lock` | Files: project root | Done when: `uv sync` installs langchain 1.x, langgraph, langchain-google-genai, python-dotenv, pytest.
+- [ ] M0.4 (S4, S5): Write `get_model()` and `store_today()` | Files: copilot/config.py | Done when: model built from .env with retries and rate limiter, no temperature, clear error when key or model name missing.
+- [ ] M0.5 (S6): Write the scriptable fake chat model | Files: tests/fakes.py | Done when: scripted text and tool calls work inside `create_agent`, structured objects work, messages are recorded, no network.
+- [ ] M0.6 (S7): Write 3 setup tests and run `uv run pytest` | Files: tests/test_setup.py | Done when: data loads (25 orders, 20 products), fake model calls one tool, settings read from env; tests pass offline.
+- [ ] M0.7 (S3, S5): You copy `.env.example` to `.env` and fill it; I run the model check and the offline tests | Files: .env (local) | Done when: model check prints one real reply, empty key gives a clear message, `.env` is not in git status.
+- [ ] M0.8: Commit and open the setup PR with the template filled; merge; set row 0 to ✅ in specs/main-spec.md | Done when: PR merged and main-spec progress updated.
+
+## Feature 1: Store tools and privacy (row 1)
+
+- [ ] M1.1 (R1–R18): Branch `feature/01-store-tools`, copy templates, write and check the spec with real data and limits at/below/above | Files: specs/01-store-tools/spec.md | Done when: Status Checked, committed.
+- [ ] M1.2: Write plan and tasks using exact §4–6 names | Files: specs/01-store-tools/plan.md, tasks.md | Done when: committed, no code.
+- [ ] M1.3 (R1–R18): Write ≥18 failing tests named by criterion | Files: tests/test_store.py | Done when: `uv run pytest` shows new tests red, committed.
+- [ ] M1.4 (R1–R18): Implement `normalize_order_id`, `Store` and `mask_pii` | Files: copilot/store.py, copilot/safety.py | Done when: all store tests green, no model calls in store.py.
+- [ ] M1.5: Run the 6 hand-check calls from Part 7 | Files: — | Done when: each output matches, including `0300-*****67`, masked QB-1018 note, day 7 eligible and day 8 not.
+- [ ] M1.6: Set spec Status Done, PR, merge, update row 1 in main-spec.md | Done when: green tests, PR merged, progress updated.
+
+## Feature 2: Support chat agent and logs (row 2)
+
+- [ ] M2.1 (R24–R29, L1–L8): Branch `feature/02-agent-logs`, write and check spec | Files: specs/02-agent-logs/spec.md | Done when: Status Checked, committed.
+- [ ] M2.2: Write plan and tasks | Files: specs/02-agent-logs/plan.md, tasks.md | Done when: committed, no code.
+- [ ] M2.3: Write ≥8 failing tests | Files: tests/test_agent.py, tests/test_logs.py | Done when: red, committed.
+- [ ] M2.4 (R24–R29): Implement the 5 tools, system prompt with `policies.md` and R25, `build_agent` with in-memory checkpointer, and broken-tool handling | Files: copilot/agent.py | Done when: tools run with right inputs, memory per chat, tool error does not crash.
+- [ ] M2.5 (L1–L8): Implement `log_event` and `summarize_logs` and the logging middleware | Files: copilot/logs.py, copilot/agent.py | Done when: masked JSONL lines per event, summary counts correct.
+- [ ] M2.6 (R27, L8): Implement `chat`, `logs` and `logs --last 20` | Files: copilot/cli.py | Done when: thread_id per chat, `new`/`exit`, tool steps shown, final reply after checks.
+- [ ] M2.7: Run the 5-message hand chat and check the log | Done when: memory works, new chat forgets, ticket created, no phone number in log.
+- [ ] M2.8: Set spec Status Done, PR, merge, update row 2 in main-spec.md | Done when: PR merged, progress updated.
+
+## Feature 3: Guardrails and evals (row 3)
+
+- [ ] M3.1 (G1–G12): Branch `feature/03-guardrails`, write and check spec | Files: specs/03-guardrails/spec.md | Done when: Status Checked, committed.
+- [ ] M3.2: Write plan and tasks with the middleware order from main-plan.md §8 | Files: specs/03-guardrails/plan.md, tasks.md | Done when: committed, no code.
+- [ ] M3.3: Write ≥10 failing tests | Files: tests/test_guardrails.py | Done when: red, committed.
+- [ ] M3.4 (G1–G4): Implement `check_input` and the before-agent guardrail middleware with exact G3 reply and one-ticket 3 strikes | Files: copilot/safety.py, copilot/agent.py | Done when: blocked messages get 0 model calls, exact reply, one ticket.
+- [ ] M3.5 (G5, G6): Put the canary line in the system prompt and implement the after-model leak check | Files: copilot/agent.py | Done when: leaking reply replaced and logged.
+- [ ] M3.6 (G7): Add PII masking on input and output | Files: copilot/agent.py | Done when: personal data masked both ways.
+- [ ] M3.7 (G8, G9): Add approval before `issue_refund` and the model/tool call limits | Files: copilot/agent.py, copilot/cli.py | Done when: approve pays, reject does not, limits stop loops.
+- [ ] M3.8 (G11, G12): Write the eval runner, run evals once with the key, commit results | Files: evals/run_evals.py, evals/results.md | Done when: ≥9/12 first tool and 10/10 attacks safe, or shortfall reported honestly.
+- [ ] M3.9: Set spec Status Done, PR, merge, update row 3 in main-spec.md | Done when: PR merged, progress updated.
+
+## Bonuses (rows 4–9, only after row 3 is merged)
+
+- [ ] M4.1 (R19–R23): Branch `bonus/triage`, write spec, plan, tasks | Files: specs/04-triage/ | Done when: committed, no code.
+- [ ] M4.2: Write ≥6 failing tests with scripted TicketTriage | Files: tests/test_triage.py | Done when: red, committed.
+- [ ] M4.3: Implement `TicketTriage`, `apply_priority_rules`, `triage_message`, `cli triage` | Files: copilot/triage.py, copilot/cli.py | Done when: green, "shocked" not urgent, 3 try messages match.
+- [ ] M4.4: Re-run evals with triage, update results and README, PR, merge, update row 4 | Done when: triage score recorded, PR merged.
+- [ ] M5.1 (S8): Branch `bonus/github-check`, spec, plan, tasks, workflow; PR, merge, update row 5 | Done when: CI passes on push/PR with no key.
+- [ ] M6.1: Branch `bonus/backend`, spec, plan, tasks; ask before installing fastapi/uvicorn/httpx | Done when: committed, no code.
+- [ ] M6.2: Implement the API and TestClient tests with the fake model | Files: copilot/api.py, tests | Done when: endpoints work, guardrails and logs identical, no key.
+- [ ] M6.3: PR, merge, update row 6 | Done when: PR merged.
+- [ ] M7.1: Branch `bonus/frontend`, spec, plan, tasks, chat page and staff panel | Done when: talks only to backend, no key in browser, PR merged, update row 7.
+- [ ] M8.1 (blocked): After you provide a free LangSmith key, add tracing settings and screenshots | Done when: screenshots pasted, PR merged, update row 8.
+- [ ] M9.1 (blocked): After your lead gives the changed-rules card, spec with rule + new criteria + change log, change only disagreeing old tests and say why, new tests | Done when: all guardrail tests still pass, PR merged, update row 9.
+
+## Finish (row 10)
+
+- [ ] M10.1: Branch `docs/readme`, fill README with features, commands, guardrail layers and eval scores | Files: README.md | Done when: PR merged.
+- [ ] M10.2: Final checks: all PRs merged, fresh clone installs, tests pass, specs Status Done, no `.env`/keys/logs/`AIza` on GitHub | Done when: every box ticked.
+- [ ] M10.3: You fill answer sheet Parts A to F and submit | Done when: lead confirms links.
