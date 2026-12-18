@@ -150,6 +150,30 @@ def test_R26_new_thread_forgets(tmp_path: Path) -> None:
     assert not any("qb1005" in str(message.content) for message in second)
 
 
+def test_R27_tool_steps_show_before_final_reply(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The CLI shows a tool step while working, then the final reply."""
+    from copilot import cli
+
+    fake = FakeChatModel(
+        script=[
+            {"tool": "get_order", "args": {"order_id": "qb1005"}},
+            "Order QB-1005 is out for delivery.",
+        ]
+    )
+    monkeypatch.setattr(cli, "get_model", lambda: fake)
+    answers = iter(["Where is my order qb1005?", "exit"])
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(answers))
+
+    cli.chat(log_path=str(tmp_path / "r27.jsonl"))
+    output = capsys.readouterr().out
+    assert "...using get_order" in output
+    assert output.index("...using get_order") < output.index("Order QB-1005")
+
+
 def test_R28_broken_tool_does_not_crash(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
