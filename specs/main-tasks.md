@@ -51,7 +51,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M1.2b: Write ordered tasks | Files: specs/01-store-tools/tasks.md | Done when: committed, no code.
   - Carry-over note (AGENTS.md §10 exception): row 0's progress update is its own commit on this branch, after M1.2b and before M1.3.
 - [x] M1.3 (R1–R18): Write ≥18 failing tests named by criterion | Files: tests/test_store.py | Done when: `uv run pytest` shows new tests red, committed.
-- [ ] M1.4 (R1–R18): Implement `normalize_order_id`, `Store` and `mask_pii` | Files: copilot/store.py, copilot/safety.py | Done when: all store tests green, no model calls in store.py.
+- [x] M1.4 (R1–R18): Implement `normalize_order_id`, `Store` and `mask_pii` | Files: copilot/store.py, copilot/safety.py | Done when: all store tests green, no model calls in store.py.
 - [ ] M1.5: Run the 6 hand-check calls from Part 7 | Files: — | Done when: each output matches, including `0300-*****67`, masked QB-1018 note, day 7 eligible and day 8 not.
 - [ ] M1.6: Set spec Status Done, PR, merge, update row 1 in main-spec.md | Done when: green tests, PR merged, progress updated.
 

@@ -34,7 +34,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | # | Feature | Spec folder | Branch | Rules | Spec | Plan | Tasks | Tests | Code | PR | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Setup + AGENTS.md | `specs/initial-setup/` (your explicit request; assignment normally uses §1 as the setup spec) | `initial_setup` | S1–S7, A1 | Checked | ✓ | ✓ | ✓ | ✓ | [PR #2](https://github.com/MibCodeLabs/quickbasket-copilot/pull/2) | ✅ Done (PR #2 merged) |
-| 1 | Store tools and privacy | `specs/01-store-tools/` | `feature/01-store-tools` | R1–R18 | Checked | ✓ | ✓ | ☐ | ☐ | not open | ☐ Not started |
+| 1 | Store tools and privacy | `specs/01-store-tools/` | `feature/01-store-tools` | R1–R18 | Checked | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
 | 2 | Support chat agent and logs | `specs/02-agent-logs/` | `feature/02-agent-logs` | R24–R29, L1–L8 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 3 | Guardrails and evals | `specs/03-guardrails/` | `feature/03-guardrails` | G1–G12 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 4 | Ticket triage (bonus 1) | `specs/04-triage/` | `bonus/triage` | R19–R23 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — begins only after #3 is merged |
