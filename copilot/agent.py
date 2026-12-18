@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any, TypedDict
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import AgentMiddleware
-from langchain_core.messages import ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import BaseTool, tool
 from langgraph.checkpoint.memory import InMemorySaver
 
+from copilot.logs import log_event
 from copilot.store import Store
 
 TOOL_NAMES = [
@@ -119,23 +121,67 @@ def _make_tools(store: Store) -> list[BaseTool]:
     return [get_order, find_products, check_refund, issue_refund, create_ticket]
 
 
-class _ToolErrorMiddleware(AgentMiddleware):
-    """Turn a broken tool into a polite message so the chat never crashes (R28)."""
+class LoggingMiddleware(AgentMiddleware):
+    """Log messages and tool calls, and keep a broken tool from crashing (L1–L8, R28)."""
 
     def __init__(self, log_path: str = "logs/copilot.jsonl") -> None:
         self.log_path = log_path
 
+    @staticmethod
+    def _thread(runtime: Any) -> str:
+        """Read the chat id passed in as run context."""
+        context = getattr(runtime, "context", None)
+        return str(context.get("thread_id", "")) if isinstance(context, dict) else ""
+
+    def before_agent(self, state: Any, runtime: Any) -> None:
+        """Log the customer message before the model sees it (L3)."""
+        text = ""
+        for message in reversed(state["messages"]):
+            if isinstance(message, HumanMessage):
+                text = message.text
+                break
+        log_event(
+            self.log_path,
+            "message_in",
+            text=text,
+            chars=len(text),
+            thread_id=self._thread(runtime),
+        )
+
+    def after_agent(self, state: Any, runtime: Any) -> None:
+        """Log the final reply without printing it mid-run (L3, R27)."""
+        text = ""
+        for message in reversed(state["messages"]):
+            if isinstance(message, AIMessage):
+                text = message.text
+                break
+        log_event(self.log_path, "message_out", text=text, thread_id=self._thread(runtime))
+
     def wrap_tool_call(self, request: Any, handler: Any) -> ToolMessage:
-        """Catch a tool error and return an apology instead of stopping the run."""
+        """Log a tool call with masked args and duration; apologise on error."""
+        started = time.perf_counter()
         try:
-            return handler(request)
+            result = handler(request)
+            ok = True
         except Exception:
-            return ToolMessage(
+            ok = False
+            result = ToolMessage(
                 content="Sorry, that tool did not work. I can create a ticket for our staff.",
                 tool_call_id=request.tool_call["id"],
                 name=request.tool_call.get("name", ""),
                 status="error",
             )
+        milliseconds = int((time.perf_counter() - started) * 1000)
+        log_event(
+            self.log_path,
+            "tool_call",
+            tool=request.tool_call.get("name", ""),
+            args=request.tool_call.get("args", {}),
+            ok=ok,
+            ms=milliseconds,
+            thread_id=self._thread(request.runtime),
+        )
+        return result
 
 
 def build_agent(
@@ -153,7 +199,7 @@ def build_agent(
         model=model,
         tools=_make_tools(store),
         system_prompt=_system_prompt(),
-        middleware=[_ToolErrorMiddleware(log_path)],
+        middleware=[LoggingMiddleware(log_path)],
         checkpointer=checkpointer if checkpointer is not None else InMemorySaver(),
         context_schema=AgentContext,
     )

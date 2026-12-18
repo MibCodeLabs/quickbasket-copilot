@@ -169,6 +169,8 @@ def test_R28_broken_tool_does_not_crash(
     agent = build_agent(fake, store, log_path=str(tmp_path / "g.jsonl"))
     result = _invoke(agent, "Check the order", "t-error")
     assert "Sorry" in result["messages"][-1].content
+    lines = [json.loads(line) for line in (tmp_path / "g.jsonl").read_text().splitlines()]
+    assert any(line["event"] == "tool_call" and line["ok"] is False for line in lines)
 
 
 def test_R29_model_is_not_created_in_agent_code(tmp_path: Path) -> None:
