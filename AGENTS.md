@@ -9,6 +9,8 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Quick
 - All money/refund rules are checked in plain Python in `copilot/store.py`, never only in a prompt.
 - `copilot/` code · `tests/` tests + fakes.py · `evals/` given cases.jsonl/attacks.jsonl + runner + results · `data/` given made-up data (do not change) · `specs/` spec/plan/tasks per feature · `logs/` generated JSONL (never on GitHub) · `.github/` PR template and optional CI.
 - No starter code: `copilot/`, `tests/`, `logs/`, the eval runner and the feature spec folders do not exist yet — create them during setup and feature work.
+- The umbrella documents are `specs/main-spec.md` (build order, status, shared rules), `specs/main-plan.md` (HOW) and `specs/main-tasks.md` (ordered work queue). Read them before any feature spec, plan, tasks, test or code.
+- Master docs are committed before any feature code, just like feature docs; feature specs, plans and tasks must agree with them.
 
 ## 3. Commands
 - Install: `uv sync` (first time: `uv init`, then `uv add langchain langgraph langchain-google-genai python-dotenv` and `uv add --dev pytest`; commit `pyproject.toml` and `uv.lock`)
@@ -23,6 +25,9 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Quick
 - Keep the order: branch → spec → plan → tasks → tests (red) → code (green) → try by hand → PR.
 - Finish and commit one task before starting the next.
 - Never invent a requirement; use the brief and data as the source of truth.
+- Follow the row order and hard dependencies in `specs/main-spec.md` §2; never start a later row early. Rows 8 and 9 stay blocked until the user or lead supplies the external input — do not improvise.
+- When documents disagree, stop and ask. Precedence: AGENTS.md → CLIENT-BRIEF.md → TECH-REQUIREMENTS.md → `data/` → `main-spec.md` → feature docs.
+- Do not add requirements to a plan or tasks file; add them to the spec first. The master plan is a compatible superset of the template, not a replacement.
 
 ## 5. Code rules
 - Type hints on every function; small functions with clear names.
@@ -60,15 +65,19 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Quick
 - One branch and one PR per feature (plus the setup PR); never commit to main.
 - Commit after each task with a clear message; sync with the base branch before starting.
 - Never commit `.env`, `.venv`, `logs/`, keys or real data.
+- Update progress in `specs/main-spec.md` only after the PR is merged — never when code is merely written; append the date and PR link to its change log.
 
 ## 11. Safety and data
 - Made-up data only; never real customer data.
 - The API key lives only in `.env` — never in code, GitHub, screenshots or chat.
-- Ask before installing a package or touching external services.
+- The user owns `.env`, the API key and every no-AI answer-sheet section; never ask them to paste the key into chat and never fill those sections for them.
+- Ask before installing a package or touching external services (uv setup, backend, frontend, LangSmith).
 
 ## 12. A task is done when
 - Tests pass, the task is ticked in `tasks.md`, and the change is committed.
 - Spec, plan, tasks and code agree; no guardrail was weakened.
+- A task ID is ticked only when its "Done when" check passes; master and feature spec, plan and tasks must agree with the code.
+- A row is marked Done only after its PR is merged and `main-spec.md` is updated.
 
 ## 13. Contract (do not change)
 - Use exactly the file names, function names, inputs, outputs, tool names and log format in TECH-REQUIREMENTS.md, sections 4 to 6. The lead's hidden tests use them.
