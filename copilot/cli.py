@@ -69,9 +69,13 @@ def _run_turn(
             stream_mode="updates",
             version="v2",
         ):
+            if chunk.get("type") not in (None, "updates"):
+                continue
             data = chunk.get("data", {})
+            if not isinstance(data, dict):
+                continue
             for node, state in data.items():
-                messages: list[Any] = (state or {}).get("messages", [])
+                messages: list[Any] = state.get("messages", []) if isinstance(state, dict) else []
                 if node == "tools":
                     for message in messages:
                         name = getattr(message, "name", None)
