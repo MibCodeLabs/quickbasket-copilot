@@ -1,0 +1,5 @@
+{
+    // Local editor convenience: VS Code loads .env in its integrated terminal.
+    // No key, no personal data, not a project requirement — safe to keep in the repo.
+    "python.terminal.useEnvFile": true
+}
