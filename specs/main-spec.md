@@ -17,6 +17,7 @@ This file is the **single source of truth for build order, status and cross-feat
 - **What not to do:** never start a later row early, invent a requirement, remove or weaken a guardrail, mark a row ✅ before its PR is merged, or treat a blocked row as optional work to improvise.
 - **Where detail lives:** the WHAT/WHY of a feature is in its own `spec.md`; the HOW is in `main-plan.md` and that feature's `plan.md`; the step-by-step queue is in `main-tasks.md` and that feature's `tasks.md`. If a detail conflicts with this file, stop and ask the user rather than choosing silently.
 - **Precedence when documents disagree:** `AGENTS.md` → `CLIENT-BRIEF.md` → `TECH-REQUIREMENTS.md` → `data/` → this file → feature docs.
+- **Source documents:** `CLIENT-BRIEF.md` holds business rules and `TECH-REQUIREMENTS.md` the contract; the two duplicate PDFs were removed. `QuickBasket-Assignment.pdf` is read-only human guidance — open it only for the hand-check tables, checklists and submission steps, not on every task. The assignment's student rules and no-AI sections are never AI actions.
 
 ## 1. How to use this file
 

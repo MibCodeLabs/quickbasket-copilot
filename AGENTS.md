@@ -6,6 +6,8 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Quick
 ## 2. Tech and folders
 - We use uv. Python 3.12 or 3.13, LangChain 1.x (`create_agent`, tools, middleware), pytest.
 - Technical rules: TECH-REQUIREMENTS.md. Business rules: CLIENT-BRIEF.md.
+- The duplicate Client-Brief and Tech-Requirements PDFs were removed; `QuickBasket-*.pdf` files are gitignored. The remaining `QuickBasket-Assignment.pdf` is human guidance — use it sparingly, only for Part 5/7/9 details (checklists, hand-check expected results, submission), never for rules already in the markdown.
+- Keep rule ownership separate: the assignment's "Rules", Part 2 and final questions belong to the user; `AGENTS.md` governs this AI; `CLIENT-BRIEF.md` holds business rules; `TECH-REQUIREMENTS.md` is the contract. Never turn a student rule into an AI action.
 - All money/refund rules are checked in plain Python in `copilot/store.py`, never only in a prompt.
 - `copilot/` code · `tests/` tests + fakes.py · `evals/` given cases.jsonl/attacks.jsonl + runner + results · `data/` given made-up data (do not change) · `specs/` spec/plan/tasks per feature · `logs/` generated JSONL (never on GitHub) · `.github/` PR template and optional CI.
 - No starter code: `copilot/`, `tests/`, `logs/`, the eval runner and the feature spec folders do not exist yet — create them during setup and feature work.
@@ -23,7 +25,7 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Quick
 - Read the feature's spec, plan and tasks first. Do one task, then stop.
 - No feature code before its spec, plan and tasks are committed (no spec folder exists yet — create it first).
 - Keep the order: branch → spec → plan → tasks → tests (red) → code (green) → try by hand → PR.
-- When the user says "continue" or "start the next task", read `specs/main-spec.md` first, then follow the loop in `specs/main-tasks.md` §0: find the next task from git state and `tasks.md` ticks, do one task, run `uv run pytest`, commit, and stop.
+- When the user says "continue" or "start the next task", read `specs/main-spec.md` first, then follow the loop in `specs/main-tasks.md` §0: ask any known gates up front, find the next task from git state and `tasks.md` ticks, do one task, run `uv run pytest`, commit, and stop.
 - Finish and commit one task before starting the next.
 - Never invent a requirement; use the brief and data as the source of truth.
 - Follow the row order and hard dependencies in `specs/main-spec.md` §2; never start a later row early. Rows 8 and 9 stay blocked until the user or lead supplies the external input — do not improvise.

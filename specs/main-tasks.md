@@ -15,6 +15,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ### Continue loop (the "continue" / "start the next task" command)
 
+0. Preflight questions: before doing any work, list the gates that apply to the upcoming task(s) — install approvals, `.env`, blocked rows, PR ownership, and skip decisions — and ask the user once in a single message. Wait for the answers, then proceed. Skip this step after "go" (housekeeping has no gates). Do not try to predict unknowable conflicts; if one appears mid-task, stop and ask then.
 1. Read AGENTS.md (auto-loaded) → `specs/main-spec.md` §0, §2, §3, §4 → `specs/main-plan.md` → this file §0. Do not guess from memory.
 2. Find where work stopped: run `git status --short --branch`, note the current branch and uncommitted files, read the current feature's `tasks.md` ticks, and check `main-spec.md` status (✅ merged, ◐ in progress, ☐ not started).
 3. Pick the **first unticked task in the current row**. Only when that row's PR is merged and the user says continue: sync `main`, create the next branch, write the next feature's spec/plan/tasks, commit, and stop for the user's spec check.
@@ -31,8 +32,8 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Setup (row 0)
 
-- [ ] M0.1 (S1, S2): Create specs/main-spec.md, specs/main-plan.md, specs/main-tasks.md | Files: specs/ | Done when: all three committed, no feature code.
-- [ ] M0.2 (A1): Check AGENTS.md on branch `initial_setup` against the Part 5.1 checklist | Files: AGENTS.md | Done when: no placeholder, ≥15 rules in sections 4 to 12, section 13 unchanged, no feature rules; already committed.
+- [x] M0.1 (S1, S2): Create specs/main-spec.md, specs/main-plan.md, specs/main-tasks.md | Files: specs/ | Done when: all three committed, no feature code.
+- [x] M0.2 (A1): Check AGENTS.md against the Part 5.1 checklist | Files: AGENTS.md | Done when: verified — no placeholder, 44 rules in sections 4 to 12, section 13 unchanged, no feature rule numbers added.
 - [ ] M0.3 (S1): Show the exact `uv add` commands, get approval, then create `pyproject.toml` and `uv.lock` | Files: project root | Done when: `uv sync` installs langchain 1.x, langgraph, langchain-google-genai, python-dotenv, pytest.
 - [ ] M0.4 (S4, S5): Write `get_model()` and `store_today()` | Files: copilot/config.py | Done when: model built from .env with retries and rate limiter, no temperature, clear error when key or model name missing.
 - [ ] M0.5 (S6): Write the scriptable fake chat model | Files: tests/fakes.py | Done when: scripted text and tool calls work inside `create_agent`, structured objects work, messages are recorded, no network.
