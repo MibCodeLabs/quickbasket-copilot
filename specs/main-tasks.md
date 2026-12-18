@@ -21,7 +21,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 3. Pick the **first unticked task in the current row**. Only when that row's PR is merged and the user says continue: sync `main`, create the next branch, write the next feature's spec/plan/tasks, commit, and stop for the user's spec check.
 4. Do **exactly one task**: tests red before code where required, run `uv run pytest`, report failures honestly, commit with a clear message, and stop. Never chain a whole feature unattended.
 5. The user reviews the change, runs "try by hand" checks, and opens/merges the PR. Do not mark a row ✅ or start a new branch before the merge is confirmed.
-6. After the merge is confirmed, tick the row in `specs/main-spec.md`, append a dated change-log entry with the PR link, then wait for the next "continue".
+6. After the merge is confirmed, tick the row in `specs/main-spec.md`, append a dated change-log entry with the PR link, then wait for the next "continue". See `AGENTS.md` §10 "Progress carry-over exception" — a completed row's update may instead ride in the next row's branch as its own commit, placed after that branch's spec → plan → tasks commits.
 
 ### Approval gates and blockers (read before starting)
 

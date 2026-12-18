@@ -21,3 +21,4 @@
 - [ ] I read every line in "Files changed"
 - [ ] spec.md, plan.md and tasks.md match the code
 - [ ] No API key, no .env file, no real customer data, no unmasked personal data in logs
+- [ ] If carrying a previous row's progress update, the row and source PR are named above, and the ✅ was written only after that PR merged
