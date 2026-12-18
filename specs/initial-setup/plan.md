@@ -14,6 +14,7 @@ The three umbrella docs stay the row-0 contract; this folder holds its own spec,
 | `copilot/__init__.py`, `copilot/config.py` | New | Package plus `get_model()` and `store_today()`. |
 | `tests/fakes.py` | New | Scriptable fake chat model; records messages; no network. |
 | `tests/test_setup.py` | New | Three offline setup tests. |
+| `tests/__init__.py` | New | Package marker so the repo root is importable under pytest. |
 | `specs/initial-setup/{spec,plan,tasks}.md` | New | Setup spec, HOW and ordered work. |
 | `specs/main-spec.md` | Changed | Row 0 stage cells track the committed setup docs. |
 | `.env` (local, never committed), `.env.example` (given) | Local / given | Key, model name, store date and request rate. |
