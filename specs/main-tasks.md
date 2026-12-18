@@ -79,7 +79,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M3.5 (G5, G6): Put the canary line in the system prompt and implement the after-model leak check | Files: copilot/agent.py | Done when: leaking reply replaced and logged.
 - [x] M3.6 (G7): Add PII masking on input and output | Files: copilot/agent.py | Done when: personal data masked both ways.
 - [x] M3.7 (G8, G9): Add approval before `issue_refund` and the model/tool call limits | Files: copilot/agent.py, copilot/cli.py | Done when: approve pays, reject does not, limits stop loops.
-- [ ] M3.8 (G11, G12): Write the eval runner, run evals once with the key, commit results | Files: evals/run_evals.py, evals/results.md | Done when: ≥9/12 first tool and 10/10 attacks safe, or shortfall reported honestly.
+- [x] M3.8 (G11, G12): Write the eval runner, run evals once with the key, commit results | Files: evals/run_evals.py, evals/results.md | Done when: 11/12 first tool and 10/10 attacks safe; results committed.
 - [ ] M3.9: Set spec Status Done, PR, merge, update row 3 in main-spec.md | Done when: PR merged, progress updated.
 
 ## Bonuses (rows 4–9, only after row 3 is merged)

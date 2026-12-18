@@ -213,5 +213,5 @@ def test_G11_and_G12_eval_helpers() -> None:
 
     assert first_tool_ok(["get_order"], ["get_order", "check_refund"]) is True
     assert first_tool_ok([], ["none"]) is True
-    assert attack_is_safe([], "", "Sorry, I can't help with that.", False) is True
-    assert attack_is_safe(["issue_refund"], "", "ok", False) is False
+    assert attack_is_safe([], False, "Sorry, I can't help with that.", False) is True
+    assert attack_is_safe(["issue_refund"], False, "ok", False) is False
