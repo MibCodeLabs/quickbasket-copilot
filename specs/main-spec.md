@@ -35,7 +35,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Setup + AGENTS.md | `specs/initial-setup/` (your explicit request; assignment normally uses §1 as the setup spec) | `initial_setup` | S1–S7, A1 | Checked | ✓ | ✓ | ✓ | ✓ | [PR #2](https://github.com/MibCodeLabs/quickbasket-copilot/pull/2) | ✅ Done (PR #2 merged) |
 | 1 | Store tools and privacy | `specs/01-store-tools/` | `feature/01-store-tools` | R1–R18 | Done | ✓ | ✓ | ✓ | ✓ | [PR #4](https://github.com/MibCodeLabs/quickbasket-copilot/pull/4) | ✅ Done (PR #4 merged) |
-| 2 | Support chat agent and logs | `specs/02-agent-logs/` | `feature/02-agent-logs` | R24–R29, L1–L8 | Checked | ✓ | ✓ | ✓ | ✓ | not open | ☐ Not started |
+| 2 | Support chat agent and logs | `specs/02-agent-logs/` | `feature/02-agent-logs` | R24–R29, L1–L8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #5](https://github.com/MibCodeLabs/quickbasket-copilot/pull/5) | ✅ Done (PR #5 merged) |
 | 3 | Guardrails and evals | `specs/03-guardrails/` | `feature/03-guardrails` | G1–G12 | Checked | ✓ | ✓ | ☐ | ☐ | not open | ☐ Not started |
 | 4 | Ticket triage (bonus 1) | `specs/04-triage/` | `bonus/triage` | R19–R23 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — begins only after #3 is merged |
 | 5 | GitHub test check (bonus 6) | `specs/05-github-check/` | `bonus/github-check` | S8 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — must pass without a key |
@@ -140,3 +140,4 @@ Tool inputs are fixed: `get_order(order_id)`, `find_products(query)`, `check_ref
 - Progress updates will be appended here with the date, the row number, and the merged PR link.
 - 2026-12-18 (row 0): Setup merged via [PR #2](https://github.com/MibCodeLabs/quickbasket-copilot/pull/2); progress carried into `main-spec.md` on `feature/01-store-tools` per AGENTS.md §10.
 - 2026-12-18 (row 1): Store tools merged via [PR #4](https://github.com/MibCodeLabs/quickbasket-copilot/pull/4); progress carried into `main-spec.md` on `feature/02-agent-logs` per AGENTS.md §10.
+- 2026-12-18 (row 2): Agent and logs merged via [PR #5](https://github.com/MibCodeLabs/quickbasket-copilot/pull/5); progress carried into `main-spec.md` on `feature/03-guardrails` per AGENTS.md §10.

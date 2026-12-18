@@ -66,7 +66,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M2.5 (L1–L8): Implement `log_event` and `summarize_logs` and the logging middleware | Files: copilot/logs.py, copilot/agent.py | Done when: masked JSONL lines per event, summary counts correct.
 - [x] M2.6 (R27, L8): Implement `chat`, `logs` and `logs --last 20` | Files: copilot/cli.py | Done when: thread_id per chat, `new`/`exit`, tool steps shown, final reply after checks.
 - [x] M2.7: Run the 5-message hand chat and check the log | Done when: memory works, new chat forgets, ticket created, no phone number in log.
-- [ ] M2.8: Set spec Status Done, PR, merge, update row 2 in main-spec.md | Done when: PR merged, progress updated.
+- [x] M2.8: Set spec Status Done, PR, merge, update row 2 in main-spec.md | Done when: PR #5 merged, progress carried per AGENTS.md §10.
 
 ## Feature 3: Guardrails and evals (row 3)
 
