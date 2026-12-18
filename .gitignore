@@ -13,3 +13,6 @@ __pycache__/
 logs/
 
 .DS_Store
+
+# Reference PDFs (human-facing copies of the docs, not project files)
+QuickBasket-*.pdf
