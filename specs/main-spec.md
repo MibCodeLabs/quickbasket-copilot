@@ -33,7 +33,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 
 | # | Feature | Spec folder | Branch | Rules | Spec | Plan | Tasks | Tests | Code | PR | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | Setup + AGENTS.md | `specs/initial-setup/` (your explicit request; assignment normally uses §1 as the setup spec) | `initial_setup` | S1–S7, A1 | Draft | ☐ | ☐ | ☐ | ☐ | not open | ◐ AGENTS.md committed here, not merged to main; setup not started |
+| 0 | Setup + AGENTS.md | `specs/initial-setup/` (your explicit request; assignment normally uses §1 as the setup spec) | `initial_setup` | S1–S7, A1 | Checked | ☐ | ☐ | ☐ | ☐ | not open | ◐ AGENTS.md committed here, not merged to main; setup not started |
 | 1 | Store tools and privacy | `specs/01-store-tools/` | `feature/01-store-tools` | R1–R18 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 2 | Support chat agent and logs | `specs/02-agent-logs/` | `feature/02-agent-logs` | R24–R29, L1–L8 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 | 3 | Guardrails and evals | `specs/03-guardrails/` | `feature/03-guardrails` | G1–G12 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
