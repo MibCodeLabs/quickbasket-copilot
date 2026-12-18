@@ -74,7 +74,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M3.2a: Write plan with the middleware order from main-plan.md §8 | Files: specs/03-guardrails/plan.md | Done when: order verified against docs, committed, no code.
 - [x] M3.2b: Write ordered tasks | Files: specs/03-guardrails/tasks.md | Done when: committed, no code.
   - Carry-over note (AGENTS.md §10 exception): row 2's progress update is its own commit on this branch, after M3.2b and before M3.3.
-- [ ] M3.3: Write ≥10 failing tests | Files: tests/test_guardrails.py | Done when: red, committed.
+- [x] M3.3: Write ≥10 failing tests | Files: tests/test_guardrails.py | Done when: red, committed.
 - [ ] M3.4 (G1–G4): Implement `check_input` and the before-agent guardrail middleware with exact G3 reply and one-ticket 3 strikes | Files: copilot/safety.py, copilot/agent.py | Done when: blocked messages get 0 model calls, exact reply, one ticket.
 - [ ] M3.5 (G5, G6): Put the canary line in the system prompt and implement the after-model leak check | Files: copilot/agent.py | Done when: leaking reply replaced and logged.
 - [ ] M3.6 (G7): Add PII masking on input and output | Files: copilot/agent.py | Done when: personal data masked both ways.
