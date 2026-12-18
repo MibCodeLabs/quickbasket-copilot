@@ -33,6 +33,9 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 ## Setup (row 0)
 
 - [x] M0.1 (S1, S2): Create specs/main-spec.md, specs/main-plan.md, specs/main-tasks.md | Files: specs/ | Done when: all three committed, no feature code.
+- [x] M0.1b (A1): Write the row-0 spec | Files: specs/initial-setup/spec.md | Done when: Status Checked, S1–S7 and A1 restated with real limits and refusals, committed.
+- [x] M0.1c: Write the row-0 plan | Files: specs/initial-setup/plan.md | Done when: exact names, files, data shapes, test plan, committed with no code.
+- [x] M0.1d: Write the row-0 tasks | Files: specs/initial-setup/tasks.md | Done when: tests before code, each step has a Done when, committed.
 - [x] M0.2 (A1): Check AGENTS.md against the Part 5.1 checklist | Files: AGENTS.md | Done when: verified — no placeholder, 44 rules in sections 4 to 12, section 13 unchanged, no feature rule numbers added.
 - [ ] M0.3 (S1): Show the exact `uv add` commands, get approval, then create `pyproject.toml` and `uv.lock` | Files: project root | Done when: `uv sync` installs langchain 1.x, langgraph, langchain-google-genai, python-dotenv, pytest.
 - [ ] M0.4 (S4, S5): Write `get_model()` and `store_today()` | Files: copilot/config.py | Done when: model built from .env with retries and rate limiter, no temperature, clear error when key or model name missing.
