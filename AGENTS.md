@@ -69,6 +69,21 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Quick
 - Commit after each task with a clear message; sync with the base branch before starting.
 - Never commit `.env`, `.venv`, `logs/`, keys or real data.
 - Update progress in `specs/main-spec.md` only after the PR is merged — never when code is merely written; append the date and PR link to its change log.
+  - Progress carry-over exception: when a row's PR has merged but `specs/main-spec.md`
+    still shows it open, the **next** row's branch may carry that row's progress update.
+    All conditions apply:
+    1. The source PR is confirmed merged before any ✅ is written.
+    2. Update only the completed row: Status ✅, a dated change-log entry with the
+       merged PR link, its final task tick in `specs/main-tasks.md` and its feature
+       `tasks.md`, and its spec Status `Done`.
+    3. Put it in its own commit after that branch's spec → plan → tasks commits and
+       before its tests/code commits. Never bundle it with spec, plan, tasks, tests or code.
+    4. Never commit to `main`; the update reaches `main` when the carrying PR merges.
+    5. Name the carried row and source PR in the carrying PR's body.
+    6. Relax nothing else: no guardrail, test, contract name or money rule changes.
+    - Example: PR #2 merged row 0; its ✅, changelog entry and M0.8 tick go on
+      `feature/01-store-tools` after that branch's spec, plan and tasks commits.
+    - Last row: with no next PR, use a final docs PR for row 10.
 
 ## 11. Safety and data
 - Made-up data only; never real customer data.

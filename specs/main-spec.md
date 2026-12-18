@@ -47,7 +47,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 
 Notes on the table:
 - **Hard dependencies — never start a row early:** row 0 must merge before row 1; rows 1 → 2 → 3 in order; every bonus (rows 4–9) starts only after row 3 is merged. Row 7 depends on row 6. Rows 8 and 9 are blocked on external inputs (your LangSmith key; your lead's changed-rules card) and stay ⛔ until provided — do not invent substitutes.
-- **Progress rule:** tick a row's cells only when that stage's checks actually pass; set Status ✅ only after its PR is merged; append a dated change-log entry with the PR link. Never mark work done because code merely exists.
+- **Progress rule:** tick a row's cells only when that stage's checks actually pass; set Status ✅ only after its PR is merged; append a dated change-log entry with the PR link. Never mark work done because code merely exists. See `AGENTS.md` §10, "Progress carry-over exception", for the one allowed way to carry a completed row's update in the next PR.
 - **Approval gates:** ask before installing any package (row 0 uv setup, row 6 backend, row 7 frontend). The user owns `.env` and the key and fills every no-AI answer-sheet section; never ask them to paste the key into chat.
 - The assignment numbers bonuses 1–6 in a different order (triage, change card, backend, frontend, tracing, GitHub check). The `#` column here is the **build order we agreed**, while the folder numbers follow it, so nothing is ambiguous.
 - `A1` means the AGENTS.md checklist from Part 5.1 of the assignment.
