@@ -23,6 +23,7 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Quick
 - Read the feature's spec, plan and tasks first. Do one task, then stop.
 - No feature code before its spec, plan and tasks are committed (no spec folder exists yet — create it first).
 - Keep the order: branch → spec → plan → tasks → tests (red) → code (green) → try by hand → PR.
+- When the user says "continue" or "start the next task", read `specs/main-spec.md` first, then follow the loop in `specs/main-tasks.md` §0: find the next task from git state and `tasks.md` ticks, do one task, run `uv run pytest`, commit, and stop.
 - Finish and commit one task before starting the next.
 - Never invent a requirement; use the brief and data as the source of truth.
 - Follow the row order and hard dependencies in `specs/main-spec.md` §2; never start a later row early. Rows 8 and 9 stay blocked until the user or lead supplies the external input — do not improvise.
