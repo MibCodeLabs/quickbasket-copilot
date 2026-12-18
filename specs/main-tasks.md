@@ -61,7 +61,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M2.2a: Write plan | Files: specs/02-agent-logs/plan.md | Done when: committed, no code.
 - [x] M2.2b: Write ordered tasks | Files: specs/02-agent-logs/tasks.md | Done when: committed, no code.
   - Carry-over note (AGENTS.md §10 exception): row 1's progress update is its own commit on this branch, after M2.2b and before M2.3.
-- [ ] M2.3: Write ≥8 failing tests | Files: tests/test_agent.py, tests/test_logs.py | Done when: red, committed.
+- [x] M2.3: Write ≥8 failing tests | Files: tests/test_agent.py, tests/test_logs.py | Done when: red, committed.
 - [ ] M2.4 (R24–R29): Implement the 5 tools, system prompt with `policies.md` and R25, `build_agent` with in-memory checkpointer, and broken-tool handling | Files: copilot/agent.py | Done when: tools run with right inputs, memory per chat, tool error does not crash.
 - [ ] M2.5 (L1–L8): Implement `log_event` and `summarize_logs` and the logging middleware | Files: copilot/logs.py, copilot/agent.py | Done when: masked JSONL lines per event, summary counts correct.
 - [ ] M2.6 (R27, L8): Implement `chat`, `logs` and `logs --last 20` | Files: copilot/cli.py | Done when: thread_id per chat, `new`/`exit`, tool steps shown, final reply after checks.
