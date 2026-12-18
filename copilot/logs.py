@@ -11,6 +11,12 @@ from copilot.safety import mask_pii
 
 _TEXT_CAP = 500
 _BLOCKED_TEXT_CAP = 200
+_EVENT_LEVELS = {
+    "guardrail_blocked": "WARNING",
+    "prompt_leak_blocked": "WARNING",
+    "chat_flagged": "WARNING",
+    "error": "ERROR",
+}
 
 
 def _masked(value: Any) -> Any:
@@ -39,9 +45,10 @@ def log_event(
     **fields: Any,
 ) -> dict[str, Any]:
     """Append one masked JSON line and return it as a dict (L1–L6)."""
+    effective_level = _EVENT_LEVELS.get(event, level) if level == "INFO" else level
     line: dict[str, Any] = {
         "time": datetime.now().isoformat(timespec="seconds"),
-        "level": level,
+        "level": effective_level,
         "event": event,
     }
     for key, value in fields.items():
