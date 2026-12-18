@@ -11,13 +11,17 @@ from langchain.agents import create_agent
 from langchain.agents.middleware import (
     AgentMiddleware,
     AgentState,
+    HumanInTheLoopMiddleware,
+    ModelCallLimitMiddleware,
     ModelResponse,
     PIIMiddleware,
+    ToolCallLimitMiddleware,
     hook_config,
 )
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import BaseTool, tool
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.errors import GraphBubbleUp, GraphInterrupt
 
 from copilot.logs import log_event
 from copilot.safety import CANARY_LINE, CANARY_TOKEN, G3_REPLY, check_input, mask_pii
@@ -274,6 +278,8 @@ class LoggingMiddleware(AgentMiddleware):
         try:
             result = handler(request)
             ok = True
+        except (GraphInterrupt, GraphBubbleUp):
+            raise
         except Exception:
             ok = False
             result = ToolMessage(
@@ -348,6 +354,16 @@ def build_agent(
                 apply_to_input=False,
                 apply_to_output=False,
                 apply_to_tool_results=True,
+            ),
+            ModelCallLimitMiddleware(run_limit=8, exit_behavior="end"),
+            HumanInTheLoopMiddleware(
+                interrupt_on={
+                    "issue_refund": {"allowed_decisions": ["approve", "reject"]}
+                },
+                interrupt_mode="per_call",
+            ),
+            ToolCallLimitMiddleware(
+                tool_name="issue_refund", thread_limit=2, exit_behavior="end"
             ),
         ],
         checkpointer=checkpointer if checkpointer is not None else InMemorySaver(),

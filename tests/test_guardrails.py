@@ -145,7 +145,12 @@ def _refund_agent(tmp_path: Path) -> tuple[Any, Store, FakeChatModel, dict[str, 
         ]
     )
     agent = _build(fake, store, tmp_path / "g8.jsonl")
-    result = _invoke(agent, "Please refund the milk in QB-1001", "g8-thread")
+    result = agent.invoke(
+        {"messages": [HumanMessage("Please refund the milk in QB-1001")]},
+        config={"configurable": {"thread_id": "g8-thread"}},
+        context={"thread_id": "g8-thread"},
+        version="v2",
+    )
     return agent, store, fake, result
 
 
@@ -155,23 +160,29 @@ def test_G8_approve_pays_reject_does_not(tmp_path: Path) -> None:
     context = {"thread_id": "g8-thread"}
 
     agent, store, _fake, result = _refund_agent(tmp_path)
-    assert result.get("__interrupt__")
+    assert result.interrupts
+    interrupt_id = result.interrupts[0].id
     assert store.list_refunds() == []
     agent.invoke(
-        Command(resume={"decisions": [{"type": "approve"}]}),
+        Command(resume={interrupt_id: {"type": "approve"}}),
         config=config,
         context=context,
+        version="v2",
     )
     assert len(store.list_refunds()) == 1
 
     other = tmp_path / "g8b"
     other.mkdir()
     agent2, store2, _fake2, result2 = _refund_agent(other)
-    assert result2.get("__interrupt__")
+    assert result2.interrupts
+    interrupt_id2 = result2.interrupts[0].id
     agent2.invoke(
-        Command(resume={"decisions": [{"type": "reject", "message": "too late"}]}),
+        Command(
+            resume={interrupt_id2: {"type": "reject", "message": "too late"}}
+        ),
         config={"configurable": {"thread_id": "g8-thread"}},
         context={"thread_id": "g8-thread"},
+        version="v2",
     )
     assert store2.list_refunds() == []
 
