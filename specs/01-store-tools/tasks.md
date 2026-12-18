@@ -13,4 +13,4 @@
 - [x] M1.4 (R1–R18): Implement `normalize_order_id`, `Store` and `mask_pii` | Files: copilot/store.py, copilot/safety.py | Done when: all store tests green; no model calls in store.py.
 - [x] M1.5: Run the 6 hand-check calls from Part 7 | Files: — | Done when: each output matches, including `0300-*****67`, the masked QB-1018 note, day 7 eligible and day 8 not.
 - [ ] M1.6: Set spec Status Done, PR, merge, update row 1 in main-spec.md | Done when: green tests, PR merged, progress updated per AGENTS.md §10.
-- [ ] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
+- [x] Last: run `uv run pytest`, confirm the spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
