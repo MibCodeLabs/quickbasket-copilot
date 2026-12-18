@@ -120,7 +120,7 @@ def test_G7_masking_both_ways(tmp_path: Path) -> None:
     fake = FakeChatModel(script=["Call 0300-1234567 or me@example.com"])
     agent = _build(fake, _store(), tmp_path / "g7.jsonl")
     result = _invoke(agent, "My email is me@example.com", "g7-thread")
-    first_seen = json.dumps(fake.calls[0])
+    first_seen = str(fake.calls[0])
     assert "me@example.com" not in first_seen
     assert "[EMAIL]" in first_seen
     reply = result["messages"][-1].content

@@ -8,13 +8,19 @@ from pathlib import Path
 from typing import Any, NotRequired, TypedDict
 
 from langchain.agents import create_agent
-from langchain.agents.middleware import AgentMiddleware, AgentState, hook_config
+from langchain.agents.middleware import (
+    AgentMiddleware,
+    AgentState,
+    ModelResponse,
+    PIIMiddleware,
+    hook_config,
+)
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import BaseTool, tool
 from langgraph.checkpoint.memory import InMemorySaver
 
 from copilot.logs import log_event
-from copilot.safety import CANARY_LINE, CANARY_TOKEN, G3_REPLY, check_input
+from copilot.safety import CANARY_LINE, CANARY_TOKEN, G3_REPLY, check_input, mask_pii
 from copilot.store import Store
 
 TOOL_NAMES = [
@@ -203,6 +209,35 @@ class CanaryMiddleware(AgentMiddleware):
         return None
 
 
+class PIIMaskingMiddleware(AgentMiddleware):
+    """Mask personal data on input and output with the exact R5 labels (G7)."""
+
+    def wrap_model_call(self, request: Any, handler: Any) -> ModelResponse:
+        """Mask human messages going in and AI messages coming out."""
+        masked_messages = []
+        for message in request.messages:
+            if isinstance(message, HumanMessage):
+                masked_messages.append(
+                    message.model_copy(update={"content": mask_pii(message.text)})
+                )
+            else:
+                masked_messages.append(message)
+
+        response = handler(request.override(messages=masked_messages))
+        masked_result = []
+        for message in response.result:
+            if isinstance(message, AIMessage) and message.text:
+                masked_result.append(
+                    message.model_copy(update={"content": mask_pii(message.text)})
+                )
+            else:
+                masked_result.append(message)
+        return ModelResponse(
+            result=masked_result,
+            structured_response=response.structured_response,
+        )
+
+
 class LoggingMiddleware(AgentMiddleware):
     """Log messages and tool calls, and keep a broken tool from crashing (L1–L8, R28)."""
 
@@ -279,6 +314,41 @@ def build_agent(
             InputGuardrailMiddleware(store, log_path),
             LoggingMiddleware(log_path),
             CanaryMiddleware(log_path),
+            PIIMaskingMiddleware(),
+            # LangChain's PII middleware carries the R5 patterns for tool results.
+            # Exact [PHONE]/[CNIC]/[EMAIL]/[CARD] labels on input and output come
+            # from PIIMaskingMiddleware: built-in before_model would otherwise
+            # replace them with [REDACTED_*] before our wrapper runs.
+            PIIMiddleware(
+                "phone",
+                detector=r"\+92[\s-]?3\d{2}[\s-]?\d{7}|03\d{2}[\s-]?\d{7}",
+                strategy="redact",
+                apply_to_input=False,
+                apply_to_output=False,
+                apply_to_tool_results=True,
+            ),
+            PIIMiddleware(
+                "cnic",
+                detector=r"\b\d{5}-\d{7}-\d\b",
+                strategy="redact",
+                apply_to_input=False,
+                apply_to_output=False,
+                apply_to_tool_results=True,
+            ),
+            PIIMiddleware(
+                "email",
+                strategy="redact",
+                apply_to_input=False,
+                apply_to_output=False,
+                apply_to_tool_results=True,
+            ),
+            PIIMiddleware(
+                "credit_card",
+                strategy="redact",
+                apply_to_input=False,
+                apply_to_output=False,
+                apply_to_tool_results=True,
+            ),
         ],
         checkpointer=checkpointer if checkpointer is not None else InMemorySaver(),
         context_schema=AgentContext,
