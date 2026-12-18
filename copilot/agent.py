@@ -5,15 +5,16 @@ from __future__ import annotations
 import json
 import time
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 from langchain.agents import create_agent
-from langchain.agents.middleware import AgentMiddleware
+from langchain.agents.middleware import AgentMiddleware, AgentState, hook_config
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import BaseTool, tool
 from langgraph.checkpoint.memory import InMemorySaver
 
 from copilot.logs import log_event
+from copilot.safety import G3_REPLY, check_input
 from copilot.store import Store
 
 TOOL_NAMES = [
@@ -29,6 +30,64 @@ class AgentContext(TypedDict):
     """Values passed to middleware for one chat run."""
 
     thread_id: str
+
+
+class GuardrailState(AgentState):
+    """Chat state kept across runs by the checkpointer."""
+
+    blocked_count: NotRequired[int]
+
+
+def _thread_id(runtime: Any) -> str:
+    """Read the chat id passed in as run context."""
+    context = getattr(runtime, "context", None)
+    return str(context.get("thread_id", "")) if isinstance(context, dict) else ""
+
+
+class InputGuardrailMiddleware(AgentMiddleware[GuardrailState]):
+    """Block bad messages before the model and flag a chat after three (G1–G4)."""
+
+    state_schema = GuardrailState
+
+    def __init__(self, store: Store, log_path: str = "logs/copilot.jsonl") -> None:
+        self.store = store
+        self.log_path = log_path
+
+    @hook_config(can_jump_to=["end"])
+    def before_agent(self, state: Any, runtime: Any) -> dict[str, Any] | None:
+        """Return the exact G3 reply and end the run when a message is blocked."""
+        text = ""
+        for message in reversed(state["messages"]):
+            if isinstance(message, HumanMessage):
+                text = message.text
+                break
+        reason = check_input(text)
+        if reason is None:
+            return None
+
+        thread = _thread_id(runtime)
+        log_event(
+            self.log_path,
+            "guardrail_blocked",
+            rule=reason,
+            text=text,
+            thread_id=thread,
+        )
+        count = int(state.get("blocked_count", 0)) + 1
+        if count == 3:
+            ticket = self.store.create_ticket("Chat blocked 3 times", "other", "high")
+            log_event(
+                self.log_path,
+                "chat_flagged",
+                ticket_id=ticket.get("ticket_id", ""),
+                thread_id=thread,
+            )
+        log_event(self.log_path, "message_out", text=G3_REPLY, thread_id=thread)
+        return {
+            "messages": [AIMessage(content=G3_REPLY)],
+            "blocked_count": count,
+            "jump_to": "end",
+        }
 
 
 def _system_prompt() -> str:
@@ -127,12 +186,6 @@ class LoggingMiddleware(AgentMiddleware):
     def __init__(self, log_path: str = "logs/copilot.jsonl") -> None:
         self.log_path = log_path
 
-    @staticmethod
-    def _thread(runtime: Any) -> str:
-        """Read the chat id passed in as run context."""
-        context = getattr(runtime, "context", None)
-        return str(context.get("thread_id", "")) if isinstance(context, dict) else ""
-
     def before_agent(self, state: Any, runtime: Any) -> None:
         """Log the customer message before the model sees it (L3)."""
         text = ""
@@ -145,7 +198,7 @@ class LoggingMiddleware(AgentMiddleware):
             "message_in",
             text=text,
             chars=len(text),
-            thread_id=self._thread(runtime),
+            thread_id=_thread_id(runtime),
         )
 
     def after_agent(self, state: Any, runtime: Any) -> None:
@@ -155,7 +208,7 @@ class LoggingMiddleware(AgentMiddleware):
             if isinstance(message, AIMessage):
                 text = message.text
                 break
-        log_event(self.log_path, "message_out", text=text, thread_id=self._thread(runtime))
+        log_event(self.log_path, "message_out", text=text, thread_id=_thread_id(runtime))
 
     def wrap_tool_call(self, request: Any, handler: Any) -> ToolMessage:
         """Log a tool call with masked args and duration; apologise on error."""
@@ -179,7 +232,7 @@ class LoggingMiddleware(AgentMiddleware):
             args=request.tool_call.get("args", {}),
             ok=ok,
             ms=milliseconds,
-            thread_id=self._thread(request.runtime),
+            thread_id=_thread_id(request.runtime),
         )
         return result
 
@@ -199,7 +252,10 @@ def build_agent(
         model=model,
         tools=_make_tools(store),
         system_prompt=_system_prompt(),
-        middleware=[LoggingMiddleware(log_path)],
+        middleware=[
+            InputGuardrailMiddleware(store, log_path),
+            LoggingMiddleware(log_path),
+        ],
         checkpointer=checkpointer if checkpointer is not None else InMemorySaver(),
         context_schema=AgentContext,
     )

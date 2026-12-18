@@ -10,7 +10,7 @@
 - [x] M3.2b: Write this ordered task list | Files: specs/03-guardrails/tasks.md | Done when: tests before code, each step has a Done when, committed.
 - [x] Carry-over (AGENTS.md §10 exception): commit row 2 ✅, dated changelog with the PR #5 link, M2.8 ticks and feature-2 spec `Done` | Files: specs/main-spec.md, specs/main-tasks.md, specs/02-agent-logs/tasks.md | Done when: PR #5 confirmed merged; own commit after spec/plan/tasks and before tests.
 - [x] M3.3: Write ≥10 failing tests | Files: tests/test_guardrails.py | Done when: `uv run pytest` shows the new tests red, committed.
-- [ ] M3.4 (G1–G4): Implement `check_input` and the before-agent guardrail middleware with exact G3 reply and one-ticket 3 strikes | Files: copilot/safety.py, copilot/agent.py | Done when: blocked messages get 0 model calls, exact reply, one ticket.
+- [x] M3.4 (G1–G4): Implement `check_input` and the before-agent guardrail middleware with exact G3 reply and one-ticket 3 strikes | Files: copilot/safety.py, copilot/agent.py | Done when: blocked messages get 0 model calls, exact reply, one ticket.
 - [ ] M3.5 (G5, G6): Put the canary line in the system prompt and implement the after-model leak check | Files: copilot/agent.py | Done when: leaking reply replaced and logged.
 - [ ] M3.6 (G7): Add PII masking on input and output | Files: copilot/agent.py | Done when: personal data masked both ways.
 - [ ] M3.7 (G8, G9): Add approval before `issue_refund` and the model/tool call limits | Files: copilot/agent.py, copilot/cli.py | Done when: approve pays, reject does not, limits stop loops.
