@@ -1,7 +1,7 @@
 # Spec: Support chat agent and logs (Feature 2)
 
 - Feature: 02 Support chat agent and logs (R24–R29, L1–L8)
-- Status: Checked
+- Status: Done
 
 > A spec says WHAT and WHY. No code, file names or libraries here.
 
