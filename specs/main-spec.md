@@ -41,7 +41,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 5 | GitHub test check (bonus 6) | `specs/05-github-check/` | `bonus/github-check` | S8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #8](https://github.com/MibCodeLabs/quickbasket-copilot/pull/8) | ✅ Done (PR #8 merged) |
 | 6 | Backend API (bonus 3) | `specs/06-backend/` | `bonus/backend` | API contract in Part 8 of the assignment | Done | ✓ | ✓ | ✓ | ✓ | [PR #9](https://github.com/MibCodeLabs/quickbasket-copilot/pull/9) | ✅ Done (PR #9 merged) |
 | 7 | Frontend (bonus 4) | `specs/07-frontend/` | `bonus/frontend` | UI contract in Part 8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #10](https://github.com/MibCodeLabs/quickbasket-copilot/pull/10) | ✅ Done (PR #10 merged) |
-| 8 | Tracing (bonus 5) | `specs/08-tracing/` | `bonus/tracing` | `.env.example` LangSmith settings | Checked | ✓ | ✓ | ☐ | ☐ | not open | ◐ Bonus started — key and screenshots supplied by user |
+| 8 | Tracing (bonus 5) | `specs/08-tracing/` | `bonus/tracing` | `.env.example` LangSmith settings | Checked | ✓ | ✓ | ✓ | ✓ | not open | ◐ Bonus started — key and screenshots supplied by user |
 | 9 | Client change card (bonus 2) | `specs/09-change-card/` | `bonus/change-card` | rules from the card | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ Blocked — needs the changed-rules card from your lead |
 | 10 | README | repo root `README.md` | `docs/readme` | Part 9 of the assignment | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
 

@@ -54,6 +54,14 @@ def _thread_id(runtime: Any) -> str:
     return str(context.get("thread_id", "")) if isinstance(context, dict) else ""
 
 
+def _trace_config(thread_id: str) -> dict[str, Any]:
+    """Build invoke config so one chat's runs share a thread ID in metadata."""
+    return {
+        "configurable": {"thread_id": thread_id},
+        "metadata": {"thread_id": thread_id},
+    }
+
+
 class InputGuardrailMiddleware(AgentMiddleware[GuardrailState]):
     """Block bad messages before the model and flag a chat after three (G1–G4)."""
 

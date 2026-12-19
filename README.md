@@ -11,7 +11,7 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Staff
 - [ ] Bonus: client change card — blocked until the lead supplies the card
 - [x] Bonus: backend (FastAPI) — five endpoints, same guardrails and logs
 - [x] Bonus: frontend — React chat page and staff panel, backend-only calls
-- [ ] Bonus: tracing (LangSmith) — blocked until a key is supplied
+- [x] Bonus: tracing (LangSmith) — settings wired; user supplies key and screenshots
 - [ ] Bonus: GitHub test check — not started
 
 ## How to run it
@@ -35,6 +35,15 @@ In the chat, type `new` for a fresh thread and `exit` to stop. A refund request 
 uv run pytest
 ```
 95 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`.
+
+## LangSmith tracing (bonus)
+LangChain emits runs automatically when tracing is enabled locally. In your own `.env`, set `LANGSMITH_TRACING=true`, your free LangSmith key, plus:
+```
+LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com
+LANGSMITH_AGENT_ID=quickbasket
+LANGSMITH_AGENT_ENVIRONMENT=local
+```
+Do not also set legacy project or session variables. Each chat's thread ID is attached to its runs, and short-lived commands flush before exit. Capture two screenshots for answer-sheet Part E: one blocked attack and one refund chat, with made-up data only and no key visible.
 
 ## Guardrails
 - Before the model: empty, over-long and jailbreak messages are blocked with the exact G3 reply; three blocks create one high-priority ticket.
