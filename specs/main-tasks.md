@@ -89,7 +89,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M4.2b: Write ordered tasks | Files: specs/04-triage/tasks.md | Done when: committed, no code.
   - Carry-over note (AGENTS.md §10 exception): row 3's progress update is its own commit on this branch, after M4.2b and before M4.3.
 - [x] M4.3: Write ≥6 failing tests with scripted `TicketTriage` | Files: tests/test_triage.py | Done when: red, committed.
-- [ ] M4.4: Implement `TicketTriage`, `apply_priority_rules`, `triage_message`, `cli triage` | Files: copilot/triage.py, copilot/cli.py | Done when: green, "shocked" not urgent, 3 try messages match.
+- [x] M4.4: Implement `TicketTriage`, `apply_priority_rules`, `triage_message`, `cli triage` | Files: copilot/triage.py, copilot/cli.py | Done when: green, "shocked" not urgent, 3 try messages match.
 - [ ] M4.5: Re-run evals with triage, update results, PR, merge, update row 4 | Done when: triage score recorded, PR merged.
 - [ ] M5.1 (S8): Branch `bonus/github-check`, spec, plan, tasks, workflow; PR, merge, update row 5 | Done when: CI passes on push/PR with no key.
 - [ ] M6.1: Branch `bonus/backend`, spec, plan, tasks; ask before installing fastapi/uvicorn/httpx | Done when: committed, no code.

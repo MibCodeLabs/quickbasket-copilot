@@ -38,7 +38,13 @@ def test_R19_six_fields_and_scripted_object() -> None:
 
 def test_R20_recovers_order_id_from_message() -> None:
     """An ID in the message is used even when the model returns none."""
-    fake = FakeChatModel(structured=[_triage(language="roman_urdu", order_id=None)])
+    fake = FakeChatModel(
+        structured=[
+            _triage(
+                category="delivery_problem", language="roman_urdu", order_id=None
+            )
+        ]
+    )
     result = triage_message("Mera order QB 1017 abhi tak nahi aaya", fake)
     assert result.order_id == "QB-1017"
     assert result.language == "roman_urdu"
