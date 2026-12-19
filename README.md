@@ -8,11 +8,12 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Staff
 - [x] Feature 2: Support chat agent and logs (R24–R29, L1–L8, 22 tests)
 - [x] Feature 3: Guardrails and evals (G1–G12, 13 tests)
 - [x] Bonus: ticket triage (R19–R23, 9 tests)
-- [ ] Bonus: client change card — blocked until the lead supplies the card
-- [x] Bonus: backend (FastAPI) — five endpoints, same guardrails and logs
-- [x] Bonus: frontend — React chat page and staff panel, backend-only calls
-- [x] Bonus: tracing (LangSmith) — settings wired, traces verified, screenshots supplied
+- [x] Bonus: backend (FastAPI) — five endpoints, same guardrails and logs (8 tests)
+- [x] Bonus: frontend — React chat page and staff panel, backend-only calls (6 tests)
+- [x] Bonus: tracing (LangSmith) — settings wired, 6 tests
 - [x] Bonus: GitHub test check — keyless push/PR workflow
+
+Start the API before the frontend so the dev proxy has something to talk to.
 
 ## How to run it
 ```
@@ -27,23 +28,22 @@ uv run python -m copilot.api                 # local FastAPI server on 127.0.0.1
 cd frontend && npm install && npm run dev      # UI on 5173, proxied to the API
 uv run python -m evals.run_evals
 ```
-
 In the chat, type `new` for a fresh thread and `exit` to stop. A refund request pauses for staff approval or rejection with a reason.
 
 ## How to run the tests
 ```
 uv run pytest
 ```
-101 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`. The LangSmith pytest plugin is disabled for the suite, so test runs produce no network/403 noise; tracing still works in the chat and API.
+101 tests pass offline. Tests use `tests/fakes.py`; none makes a real API call or needs `.env`. The LangSmith pytest plugin is disabled for the suite, so test runs produce no network/403 noise; tracing still works in the chat and API.
 
 ## LangSmith tracing (bonus)
 LangChain emits runs automatically when tracing is enabled locally. In your own `.env`, set `LANGSMITH_TRACING=true`, your free LangSmith key, plus:
+
 ```
 LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com
 LANGSMITH_AGENT_ID=quickbasket
 LANGSMITH_AGENT_ENVIRONMENT=local
 ```
-Do not also set legacy project or session variables. Each chat's thread ID is attached to its runs, and short-lived commands flush before exit. Capture two screenshots for answer-sheet Part E: one blocked attack and one refund chat, with made-up data only and no key visible.
 
 ## Guardrails
 - Before the model: empty, over-long and jailbreak messages are blocked with the exact G3 reply; three blocks create one high-priority ticket.
@@ -55,4 +55,4 @@ Do not also set legacy project or session variables. Each chat's thread ID is at
 Support: first tool **11/12** · triage category **10/12** · attacks handled safely **10/10** (see `evals/results.md`).
 
 ## Made by
-Your name, roll no. SMIT BootCamp 8.0
+Muhammad Ibrahim, roll no.redacted SMIT BootCamp 8.0
