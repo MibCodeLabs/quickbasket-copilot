@@ -97,7 +97,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M5.1c: Write ordered tasks | Files: specs/05-github-check/tasks.md | Done when: committed, no workflow code.
   - Carry-over note (AGENTS.md §10 exception): row 4's progress update is its own commit on this branch, after M5.1c and before M5.1d.
 - [x] M5.1d: Add the workflow (push/PR, install from lock, run pytest, no key) | Files: .github/workflows/tests.yml | Done when: YAML parses, triggers present, no secrets, local suite green.
-- [ ] M5.1e: PR, merge, update row 5 | Done when: hosted check green on push/PR and PR merged.
+- [x] M5.1e: PR, merge, update row 5 | Done when: hosted check green on push/PR and PR #8 merged, progress carried per AGENTS.md §10.
 - [x] M6.1a: Branch `bonus/backend`, write spec | Files: specs/06-backend/spec.md | Done when: Status Checked, committed.
 - [x] M6.1b: Write plan | Files: specs/06-backend/plan.md | Done when: committed, no code.
 - [x] M6.1c: Write ordered tasks | Files: specs/06-backend/tasks.md | Done when: committed, no code.
