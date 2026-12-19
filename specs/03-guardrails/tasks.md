@@ -15,5 +15,5 @@
 - [x] M3.6 (G7): Add PII masking on input and output | Files: copilot/agent.py | Done when: personal data masked both ways.
 - [x] M3.7 (G8, G9): Add approval before `issue_refund` and the model/tool call limits | Files: copilot/agent.py, copilot/cli.py | Done when: approve pays, reject does not, limits stop loops.
 - [x] M3.8 (G11, G12): Write the eval runner, run evals once with the key, commit results | Files: evals/run_evals.py, evals/results.md | Done when: ≥9/12 first tool and 10/10 attacks safe, or shortfall reported honestly.
-- [ ] M3.9: Set spec Status Done, PR, merge, update row 3 in main-spec.md | Done when: PR merged, progress updated per AGENTS.md §10.
+- [x] M3.9: Set spec Status Done, PR, merge, update row 3 in main-spec.md | Done when: PR #6 merged, progress carried per AGENTS.md §10.
 - [x] Last: run `uv run pytest`, confirm spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.
