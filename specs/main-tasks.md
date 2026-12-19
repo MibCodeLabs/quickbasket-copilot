@@ -126,6 +126,6 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Finish (row 10)
 
-- [ ] M10.1: Branch `docs/readme`, fill README with features, commands, guardrail layers and eval scores | Files: README.md | Done when: PR merged.
+- [x] M10.1: Branch `docs/readme`, fill README with features, commands, guardrail layers and eval scores | Files: README.md | Done when: PR #12 merged.
 - [x] M10.2: Final checks: all PRs merged (PRs #1–#11), fresh clone installs and 101 tests pass, all feature specs Status Done, no `.env`/keys/logs/`AIza` tracked | Done when: every box ticked; verified 2026-12-19 on a fresh clone.
 - [ ] M10.3: You fill answer sheet Parts A to F and submit | Done when: lead confirms links.
