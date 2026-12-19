@@ -98,8 +98,13 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
   - Carry-over note (AGENTS.md §10 exception): row 4's progress update is its own commit on this branch, after M5.1c and before M5.1d.
 - [x] M5.1d: Add the workflow (push/PR, install from lock, run pytest, no key) | Files: .github/workflows/tests.yml | Done when: YAML parses, triggers present, no secrets, local suite green.
 - [ ] M5.1e: PR, merge, update row 5 | Done when: hosted check green on push/PR and PR merged.
-- [ ] M6.1: Branch `bonus/backend`, spec, plan, tasks; ask before installing fastapi/uvicorn/httpx | Done when: committed, no code.
-- [ ] M6.2: Implement the API and TestClient tests with the fake model | Files: copilot/api.py, tests | Done when: endpoints work, guardrails and logs identical, no key.
+- [x] M6.1a: Branch `bonus/backend`, write spec | Files: specs/06-backend/spec.md | Done when: Status Checked, committed.
+- [x] M6.1b: Write plan | Files: specs/06-backend/plan.md | Done when: committed, no code.
+- [x] M6.1c: Write ordered tasks | Files: specs/06-backend/tasks.md | Done when: committed, no code.
+  - Carry-over note (AGENTS.md §10 exception): row 5's progress update is its own commit on this branch, after M6.1c and before M6.1d.
+- [ ] M6.1d: Install approved packages after asking | Files: pyproject.toml, uv.lock | Done when: fastapi, uvicorn and dev httpx added and committed.
+- [ ] M6.2a: Write failing TestClient tests with the fake model | Files: tests/test_api.py | Done when: red, committed.
+- [ ] M6.2b: Implement the API and five endpoints | Files: copilot/api.py | Done when: endpoints green, guardrails and logs identical, no key.
 - [ ] M6.3: PR, merge, update row 6 | Done when: PR merged.
 - [ ] M7.1: Branch `bonus/frontend`, spec, plan, tasks, chat page and staff panel | Done when: talks only to backend, no key in browser, PR merged, update row 7.
 - [ ] M8.1 (blocked): After you provide a free LangSmith key, add tracing settings and screenshots | Done when: screenshots pasted, PR merged, update row 8.
