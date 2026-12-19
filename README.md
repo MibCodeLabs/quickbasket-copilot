@@ -10,7 +10,7 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Staff
 - [x] Bonus: ticket triage (R19–R23, 9 tests)
 - [ ] Bonus: client change card — blocked until the lead supplies the card
 - [x] Bonus: backend (FastAPI) — five endpoints, same guardrails and logs
-- [ ] Bonus: frontend — not started, depends on backend
+- [x] Bonus: frontend — React chat page and staff panel, backend-only calls
 - [ ] Bonus: tracing (LangSmith) — blocked until a key is supplied
 - [ ] Bonus: GitHub test check — not started
 
@@ -24,6 +24,7 @@ uv run python -m copilot.cli logs
 uv run python -m copilot.cli logs --last 20
 uv run python -m copilot.cli triage "Mera order QB 1017 abhi tak nahi aaya"
 uv run python -m copilot.api                 # local FastAPI server on 127.0.0.1:8000
+cd frontend && npm install && npm run dev      # UI on 5173, proxied to the API
 uv run python -m evals.run_evals
 ```
 
@@ -33,7 +34,7 @@ In the chat, type `new` for a fresh thread and `exit` to stop. A refund request 
 ```
 uv run pytest
 ```
-89 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`.
+95 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`.
 
 ## Guardrails
 - Before the model: empty, over-long and jailbreak messages are blocked with the exact G3 reply; three blocks create one high-priority ticket.

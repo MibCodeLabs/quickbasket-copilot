@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #17202a;
+}
+
+body {
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 2fr) minmax(280px, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.chat,
+.panel {
+  background: #fff;
+  border: 1px solid #d7dde5;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+h2,
+h3 {
+  margin-top: 1rem;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #5d6d7e;
+  word-break: break-all;
+}
+
+.messages {
+  min-height: 260px;
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid #e4e8ee;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+.message {
+  margin: 0.4rem 0;
+  padding: 0.5rem;
+  border-radius: 6px;
+  background: #f0f4f8;
+}
+
+.message.customer {
+  background: #e8f2ff;
+}
+
+.message.copilot {
+  background: #eef8ef;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #c9d2dd;
+  border-radius: 5px;
+}
+
+button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #2c6cb0;
+  border-radius: 5px;
+  background: #2c6cb0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.decisions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.pending {
+  border: 1px solid #f0c36d;
+  background: #fff8e8;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+
+.error {
+  color: #a52020;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
