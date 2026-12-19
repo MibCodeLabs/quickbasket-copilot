@@ -104,7 +104,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
   - Carry-over note (AGENTS.md §10 exception): row 5's progress update is its own commit on this branch, after M6.1c and before M6.1d.
 - [x] M6.1d: Install approved packages after asking | Files: pyproject.toml, uv.lock | Done when: fastapi, uvicorn and dev httpx added and committed.
 - [x] M6.2a: Write failing TestClient tests with the fake model | Files: tests/test_api.py | Done when: red, committed.
-- [ ] M6.2b: Implement the API and five endpoints | Files: copilot/api.py | Done when: endpoints green, guardrails and logs identical, no key.
+- [x] M6.2b: Implement the API and five endpoints | Files: copilot/api.py | Done when: endpoints green, guardrails and logs identical, no key.
 - [ ] M6.3: PR, merge, update row 6 | Done when: PR merged.
 - [ ] M7.1: Branch `bonus/frontend`, spec, plan, tasks, chat page and staff panel | Done when: talks only to backend, no key in browser, PR merged, update row 7.
 - [ ] M8.1 (blocked): After you provide a free LangSmith key, add tracing settings and screenshots | Done when: screenshots pasted, PR merged, update row 8.
