@@ -11,5 +11,6 @@
 - [x] Carry-over (AGENTS.md §10 exception): commit row 3 ✅, dated changelog with the PR #6 link, M3.9 ticks and feature-3 spec `Done` | Files: specs/main-spec.md, specs/main-tasks.md, specs/03-guardrails/tasks.md | Done when: PR #6 confirmed merged; own commit after spec/plan/tasks and before tests.
 - [x] M4.3 (R19–R23): Write ≥6 failing tests with a scripted `TicketTriage` | Files: tests/test_triage.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] M4.4: Implement `TicketTriage`, `apply_priority_rules`, `triage_message`, `cli triage` | Files: copilot/triage.py, copilot/cli.py | Done when: green, "shocked" not urgent, 3 hand-check messages match.
-- [ ] M4.5: Re-run evals with triage, update results, PR, merge, update row 4 | Files: evals/results.md, README.md | Done when: triage score recorded and PR merged.
+- [x] M4.5a: Re-run evals with triage and update results and README | Files: evals/results.md, README.md | Done when: triage score recorded (10/12) and README filled.
+- [ ] M4.5: PR, merge, update row 4 in main-spec.md | Done when: PR merged, progress updated per AGENTS.md §10.
 - [ ] Last: run `uv run pytest`, confirm spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.

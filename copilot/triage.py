@@ -59,6 +59,12 @@ _CATEGORY_ALIASES = {
     "safety_incident": "complaint",
     "delivery_issue": "delivery_problem",
     "refund_request": "refund",
+    "order_delivery": "delivery_problem",
+    "delivery_status": "delivery_problem",
+    "customer_support": "complaint",
+    "rude_rider": "complaint",
+    "return_request": "refund",
+    "order_issue": "complaint",
 }
 _PRIORITY_ALIASES = {"critical": "urgent", "medium": "normal"}
 _LANGUAGE_ALIASES = {
