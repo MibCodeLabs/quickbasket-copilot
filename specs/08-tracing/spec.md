@@ -1,7 +1,7 @@
 # Spec: LangSmith tracing (bonus 5)
 
 - Feature: 08 Tracing (Bonus 5)
-- Status: Checked
+- Status: Done
 
 > A spec says WHAT and WHY. No code, file names or libraries here.
 
