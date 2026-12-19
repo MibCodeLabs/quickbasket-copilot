@@ -118,7 +118,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M8.1b: Write plan | Files: specs/08-tracing/plan.md | Done when: committed, no tracing code.
 - [x] M8.1c: Write ordered tasks | Files: specs/08-tracing/tasks.md | Done when: committed, no tracing code.
   - Carry-over note (AGENTS.md §10 exception): row 7's progress update is its own commit on this branch, after M8.1c and before M8.1d.
-- [ ] M8.1d: Write failing tracing tests | Files: tests/test_tracing.py | Done when: red, committed.
+- [x] M8.1d: Write failing tracing tests | Files: tests/test_tracing.py | Done when: red, committed.
 - [ ] M8.1e: Add tracing settings, thread metadata and flush | Done when: tests green, no key in source, one trace per chat with thread ID.
 - [ ] M8.1f: User supplies the two LangSmith screenshots | Done when: screenshots pasted for answer-sheet Part E.
 - [ ] M8.1g: PR, merge, update row 8 | Done when: PR merged, progress updated per AGENTS.md §10.
