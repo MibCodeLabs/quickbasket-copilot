@@ -91,7 +91,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M4.3: Write ≥6 failing tests with scripted `TicketTriage` | Files: tests/test_triage.py | Done when: red, committed.
 - [x] M4.4: Implement `TicketTriage`, `apply_priority_rules`, `triage_message`, `cli triage` | Files: copilot/triage.py, copilot/cli.py | Done when: green, "shocked" not urgent, 3 try messages match.
 - [x] M4.5a: Re-run evals with triage and update results and README | Done when: triage score recorded (10/12) and README filled.
-- [ ] M4.5: PR, merge, update row 4 in main-spec.md | Done when: PR merged, progress updated per AGENTS.md §10.
+- [x] M4.5: PR, merge, update row 4 in main-spec.md | Done when: PR #7 merged, progress carried per AGENTS.md §10.
 - [x] M5.1a (S8): Branch `bonus/github-check`, write spec | Files: specs/05-github-check/spec.md | Done when: Status Checked, committed.
 - [x] M5.1b: Write plan | Files: specs/05-github-check/plan.md | Done when: committed, no workflow code.
 - [x] M5.1c: Write ordered tasks | Files: specs/05-github-check/tasks.md | Done when: committed, no workflow code.
