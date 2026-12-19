@@ -1,7 +1,7 @@
 # Spec: Frontend (bonus 4)
 
 - Feature: 07 Frontend (Part 8 contract)
-- Status: Checked
+- Status: Done
 
 > A spec says WHAT and WHY. No code, file names or libraries here.
 

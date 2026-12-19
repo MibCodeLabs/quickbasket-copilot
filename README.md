@@ -11,8 +11,8 @@ An AI support copilot for QuickBasket, an online grocery store in Karachi. Staff
 - [ ] Bonus: client change card — blocked until the lead supplies the card
 - [x] Bonus: backend (FastAPI) — five endpoints, same guardrails and logs
 - [x] Bonus: frontend — React chat page and staff panel, backend-only calls
-- [x] Bonus: tracing (LangSmith) — settings wired; user supplies key and screenshots
-- [ ] Bonus: GitHub test check — not started
+- [x] Bonus: tracing (LangSmith) — settings wired, traces verified, screenshots supplied
+- [x] Bonus: GitHub test check — keyless push/PR workflow
 
 ## How to run it
 ```
@@ -34,7 +34,7 @@ In the chat, type `new` for a fresh thread and `exit` to stop. A refund request 
 ```
 uv run pytest
 ```
-95 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`.
+101 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`.
 
 ## LangSmith tracing (bonus)
 LangChain emits runs automatically when tracing is enabled locally. In your own `.env`, set `LANGSMITH_TRACING=true`, your free LangSmith key, plus:

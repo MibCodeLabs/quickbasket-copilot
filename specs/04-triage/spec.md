@@ -1,7 +1,7 @@
 # Spec: Ticket triage (bonus 1)
 
 - Feature: 04 Ticket triage (R19–R23)
-- Status: Checked
+- Status: Done
 
 > A spec says WHAT and WHY. No code, file names or libraries here.
 
