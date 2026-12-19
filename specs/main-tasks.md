@@ -113,7 +113,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M7.1d: Add approved React/Vite toolchain | Done when: npm install succeeds, lock file committed, node_modules ignored.
 - [x] M7.1e: Write failing structural tests | Files: tests/test_frontend.py | Done when: red, committed.
 - [x] M7.1f: Build chat page and staff panel | Done when: tests green, build succeeds, only backend calls, no key in browser.
-- [ ] M7.1g: PR, merge, update row 7 | Done when: PR merged, progress updated per AGENTS.md §10.
+- [x] M7.1g: PR, merge, update row 7 | Done when: PR #10 merged, progress carried per AGENTS.md §10.
 - [x] M8.1a: Branch `bonus/tracing`, write spec | Files: specs/08-tracing/spec.md | Done when: Status Checked, committed.
 - [x] M8.1b: Write plan | Files: specs/08-tracing/plan.md | Done when: committed, no tracing code.
 - [x] M8.1c: Write ordered tasks | Files: specs/08-tracing/tasks.md | Done when: committed, no tracing code.
