@@ -84,10 +84,13 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 
 ## Bonuses (rows 4–9, only after row 3 is merged)
 
-- [ ] M4.1 (R19–R23): Branch `bonus/triage`, write spec, plan, tasks | Files: specs/04-triage/ | Done when: committed, no code.
-- [ ] M4.2: Write ≥6 failing tests with scripted TicketTriage | Files: tests/test_triage.py | Done when: red, committed.
-- [ ] M4.3: Implement `TicketTriage`, `apply_priority_rules`, `triage_message`, `cli triage` | Files: copilot/triage.py, copilot/cli.py | Done when: green, "shocked" not urgent, 3 try messages match.
-- [ ] M4.4: Re-run evals with triage, update results and README, PR, merge, update row 4 | Done when: triage score recorded, PR merged.
+- [x] M4.1 (R19–R23): Branch `bonus/triage`, write spec | Files: specs/04-triage/spec.md | Done when: Status Checked, committed.
+- [x] M4.2a: Write plan | Files: specs/04-triage/plan.md | Done when: committed, no code.
+- [x] M4.2b: Write ordered tasks | Files: specs/04-triage/tasks.md | Done when: committed, no code.
+  - Carry-over note (AGENTS.md §10 exception): row 3's progress update is its own commit on this branch, after M4.2b and before M4.3.
+- [ ] M4.3: Write ≥6 failing tests with scripted `TicketTriage` | Files: tests/test_triage.py | Done when: red, committed.
+- [ ] M4.4: Implement `TicketTriage`, `apply_priority_rules`, `triage_message`, `cli triage` | Files: copilot/triage.py, copilot/cli.py | Done when: green, "shocked" not urgent, 3 try messages match.
+- [ ] M4.5: Re-run evals with triage, update results, PR, merge, update row 4 | Done when: triage score recorded, PR merged.
 - [ ] M5.1 (S8): Branch `bonus/github-check`, spec, plan, tasks, workflow; PR, merge, update row 5 | Done when: CI passes on push/PR with no key.
 - [ ] M6.1: Branch `bonus/backend`, spec, plan, tasks; ask before installing fastapi/uvicorn/httpx | Done when: committed, no code.
 - [ ] M6.2: Implement the API and TestClient tests with the fake model | Files: copilot/api.py, tests | Done when: endpoints work, guardrails and logs identical, no key.
