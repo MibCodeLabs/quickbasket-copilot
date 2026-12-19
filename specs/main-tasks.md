@@ -113,8 +113,15 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M7.1d: Add approved React/Vite toolchain | Done when: npm install succeeds, lock file committed, node_modules ignored.
 - [x] M7.1e: Write failing structural tests | Files: tests/test_frontend.py | Done when: red, committed.
 - [x] M7.1f: Build chat page and staff panel | Done when: tests green, build succeeds, only backend calls, no key in browser.
-- [ ] M7.1g: PR, merge, update row 7 | Done when: PR merged, progress updated per AGENTS.md §10.
-- [ ] M8.1 (blocked): After you provide a free LangSmith key, add tracing settings and screenshots | Done when: screenshots pasted, PR merged, update row 8.
+- [x] M7.1g: PR, merge, update row 7 | Done when: PR #10 merged, progress carried per AGENTS.md §10.
+- [x] M8.1a: Branch `bonus/tracing`, write spec | Files: specs/08-tracing/spec.md | Done when: Status Checked, committed.
+- [x] M8.1b: Write plan | Files: specs/08-tracing/plan.md | Done when: committed, no tracing code.
+- [x] M8.1c: Write ordered tasks | Files: specs/08-tracing/tasks.md | Done when: committed, no tracing code.
+  - Carry-over note (AGENTS.md §10 exception): row 7's progress update is its own commit on this branch, after M8.1c and before M8.1d.
+- [x] M8.1d: Write failing tracing tests | Files: tests/test_tracing.py | Done when: red, committed.
+- [x] M8.1e: Add tracing settings, thread metadata and flush | Done when: tests green, no key in source, one trace per chat with thread ID.
+- [x] M8.1f: User supplies the two LangSmith screenshots | Done when: screenshots pasted for answer-sheet Part E.
+- [ ] M8.1g: PR, merge, update row 8 | Done when: PR merged, progress updated per AGENTS.md §10.
 - [ ] M9.1 (blocked): After your lead gives the changed-rules card, spec with rule + new criteria + change log, change only disagreeing old tests and say why, new tests | Done when: all guardrail tests still pass, PR merged, update row 9.
 
 ## Finish (row 10)

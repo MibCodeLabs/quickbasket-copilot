@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
+from langsmith import Client
 from pydantic import BaseModel
 
-from copilot.agent import build_agent
+from copilot.agent import _trace_config, build_agent
 from copilot.config import get_model
 from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
@@ -64,12 +66,18 @@ def create_app(
     Agents and pending decisions live on this app instance, never at module
     level, so two app instances never share chats or state.
     """
-    app = FastAPI(title="QuickBasket support API")
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI) -> Any:
+        """Flush background tracing when the service stops."""
+        yield
+        try:
+            Client().flush()
+        except Exception:
+            pass
+
+    app = FastAPI(title="QuickBasket support API", lifespan=lifespan)
     agents: dict[str, Any] = {}
     pending: dict[str, Any] = {}
-
-    def _config(thread_id: str) -> dict[str, Any]:
-        return {"configurable": {"thread_id": thread_id}}
 
     def _agent_for(thread_id: str) -> Any:
         if thread_id not in agents:
@@ -87,7 +95,7 @@ def create_app(
         agent = _agent_for(request.thread_id)
         result = agent.invoke(
             {"messages": [HumanMessage(request.message)]},
-            config=_config(request.thread_id),
+            config=_trace_config(request.thread_id),
             context={"thread_id": request.thread_id},
             version="v2",
         )
@@ -120,7 +128,7 @@ def create_app(
         decisions = {item.id: decision for item in interrupts}
         result = agents[request.thread_id].invoke(
             Command(resume=decisions),
-            config=_config(request.thread_id),
+            config=_trace_config(request.thread_id),
             context={"thread_id": request.thread_id},
             version="v2",
         )

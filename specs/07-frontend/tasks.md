@@ -12,5 +12,5 @@
 - [x] M7.1d (commands): add the approved React/Vite toolchain | Files: frontend/package.json, package-lock.json | Done when: npm install succeeds, lock file committed, node_modules ignored.
 - [x] M7.1e: Write failing structural tests | Files: tests/test_frontend.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] M7.1f: Build the chat page and staff panel | Files: frontend/index.html, frontend/src/*, frontend/vite.config.js | Done when: tests green, build succeeds, only backend calls, no key in browser.
-- [ ] M7.1g: PR, merge, update row 7 in main-spec.md | Done when: PR merged, progress updated per AGENTS.md §10.
+- [x] M7.1g: PR, merge, update row 7 in main-spec.md | Done when: PR #10 merged, progress carried per AGENTS.md §10.
 - [ ] Last: confirm spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.

@@ -10,8 +10,9 @@ from uuid import uuid4
 
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.types import Command
+from langsmith import Client
 
-from copilot.agent import build_agent
+from copilot.agent import _trace_config, build_agent
 from copilot.config import get_model
 from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
@@ -109,34 +110,41 @@ def chat(log_path: str = DEFAULT_LOG) -> None:
     thread_id = str(uuid4())
     print("QuickBasket copilot. Type 'new' for a new chat, 'exit' to stop.")
 
-    while True:
-        try:
-            text = input("You: ").strip()
-        except (EOFError, KeyboardInterrupt):
-            print()
-            break
-        if not text:
-            continue
-        command = text.lower()
-        if command == "exit":
-            break
-        if command == "new":
-            thread_id = str(uuid4())
-            print("Started a new chat.")
-            continue
+    try:
+        while True:
+            try:
+                text = input("You: ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print()
+                break
+            if not text:
+                continue
+            command = text.lower()
+            if command == "exit":
+                break
+            if command == "new":
+                thread_id = str(uuid4())
+                print("Started a new chat.")
+                continue
 
-        config = {"configurable": {"thread_id": thread_id}}
-        context = {"thread_id": thread_id}
-        reply = _run_turn(
-            agent,
-            {"messages": [HumanMessage(text)]},
-            config,
-            context,
-            store,
-            log_path,
-        )
-        if reply:
-            print(f"Copilot: {reply}")
+            config = _trace_config(thread_id)
+            context = {"thread_id": thread_id}
+            reply = _run_turn(
+                agent,
+                {"messages": [HumanMessage(text)]},
+                config,
+                context,
+                store,
+                log_path,
+            )
+            if reply:
+                print(f"Copilot: {reply}")
+    finally:
+        # Export happens in the background; short-lived commands must flush.
+        try:
+            Client().flush()
+        except Exception:
+            pass
 
 
 def logs(last: int | None = None, log_path: str = DEFAULT_LOG) -> None:
