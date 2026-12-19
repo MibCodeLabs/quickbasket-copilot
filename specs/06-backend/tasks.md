@@ -12,5 +12,5 @@
 - [x] M6.1d (commands): install the approved packages | Files: pyproject.toml, uv.lock | Done when: `uv add fastapi uvicorn` and `uv add --dev httpx` succeed, lock file committed.
 - [x] M6.2a: Write failing TestClient tests with the fake model | Files: tests/test_api.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] M6.2b: Implement the API factory and five endpoints | Files: copilot/api.py | Done when: endpoints green, guardrails and logs identical, no key.
-- [ ] M6.3: PR, merge, update row 6 in main-spec.md | Done when: PR merged, progress updated per AGENTS.md §10.
+- [x] M6.3: PR, merge, update row 6 in main-spec.md | Done when: PR #9 merged, progress carried per AGENTS.md §10.
 - [ ] Last: confirm spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.

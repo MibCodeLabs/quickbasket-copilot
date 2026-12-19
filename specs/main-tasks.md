@@ -105,7 +105,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M6.1d: Install approved packages after asking | Files: pyproject.toml, uv.lock | Done when: fastapi, uvicorn and dev httpx added and committed.
 - [x] M6.2a: Write failing TestClient tests with the fake model | Files: tests/test_api.py | Done when: red, committed.
 - [x] M6.2b: Implement the API and five endpoints | Files: copilot/api.py | Done when: endpoints green, guardrails and logs identical, no key.
-- [ ] M6.3: PR, merge, update row 6 | Done when: PR merged.
+- [x] M6.3: PR, merge, update row 6 | Done when: PR #9 merged, progress carried per AGENTS.md §10.
 - [x] M7.1a: Branch `bonus/frontend`, write spec | Files: specs/07-frontend/spec.md | Done when: Status Checked, committed.
 - [x] M7.1b: Write plan | Files: specs/07-frontend/plan.md | Done when: committed, no build code.
 - [x] M7.1c: Write ordered tasks | Files: specs/07-frontend/tasks.md | Done when: committed, no build code.
