@@ -96,7 +96,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M5.1b: Write plan | Files: specs/05-github-check/plan.md | Done when: committed, no workflow code.
 - [x] M5.1c: Write ordered tasks | Files: specs/05-github-check/tasks.md | Done when: committed, no workflow code.
   - Carry-over note (AGENTS.md §10 exception): row 4's progress update is its own commit on this branch, after M5.1c and before M5.1d.
-- [ ] M5.1d: Add the workflow (push/PR, install from lock, run pytest, no key) | Files: .github/workflows/tests.yml | Done when: YAML parses, triggers present, no secrets, local suite green.
+- [x] M5.1d: Add the workflow (push/PR, install from lock, run pytest, no key) | Files: .github/workflows/tests.yml | Done when: YAML parses, triggers present, no secrets, local suite green.
 - [ ] M5.1e: PR, merge, update row 5 | Done when: hosted check green on push/PR and PR merged.
 - [ ] M6.1: Branch `bonus/backend`, spec, plan, tasks; ask before installing fastapi/uvicorn/httpx | Done when: committed, no code.
 - [ ] M6.2: Implement the API and TestClient tests with the fake model | Files: copilot/api.py, tests | Done when: endpoints work, guardrails and logs identical, no key.
