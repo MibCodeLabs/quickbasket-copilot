@@ -121,7 +121,7 @@ This is the **ordered work queue** for the whole project, derived from `specs/ma
 - [x] M8.1d: Write failing tracing tests | Files: tests/test_tracing.py | Done when: red, committed.
 - [x] M8.1e: Add tracing settings, thread metadata and flush | Done when: tests green, no key in source, one trace per chat with thread ID.
 - [x] M8.1f: User supplies the two LangSmith screenshots | Done when: screenshots pasted for answer-sheet Part E.
-- [ ] M8.1g: PR, merge, update row 8 | Done when: PR merged, progress updated per AGENTS.md §10.
+- [x] M8.1g: PR, merge, update row 8 | Done when: PR #11 merged, progress carried per AGENTS.md §10.
 - [ ] M9.1 (blocked): After your lead gives the changed-rules card, spec with rule + new criteria + change log, change only disagreeing old tests and say why, new tests | Done when: all guardrail tests still pass, PR merged, update row 9.
 
 ## Finish (row 10)
