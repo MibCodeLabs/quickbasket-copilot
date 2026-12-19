@@ -34,7 +34,7 @@ In the chat, type `new` for a fresh thread and `exit` to stop. A refund request 
 ```
 uv run pytest
 ```
-101 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`.
+101 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`. The LangSmith pytest plugin is disabled for the suite, so test runs produce no network/403 noise; tracing still works in the chat and API.
 
 ## LangSmith tracing (bonus)
 LangChain emits runs automatically when tracing is enabled locally. In your own `.env`, set `LANGSMITH_TRACING=true`, your free LangSmith key, plus:
