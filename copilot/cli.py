@@ -15,6 +15,7 @@ from copilot.agent import build_agent
 from copilot.config import get_model
 from copilot.logs import log_event, summarize_logs
 from copilot.store import Store
+from copilot.triage import triage_message
 
 DEFAULT_LOG = "logs/copilot.jsonl"
 
@@ -165,6 +166,13 @@ def logs(last: int | None = None, log_path: str = DEFAULT_LOG) -> None:
         print(rendered[:500])
 
 
+def triage(message: str) -> None:
+    """Print the six triage fields for one customer message."""
+    result = triage_message(message, get_model())
+    for key, value in result.model_dump().items():
+        print(f"{key}: {value}")
+
+
 def main(argv: list[str] | None = None) -> None:
     """Parse the `chat` and `logs` commands."""
     parser = argparse.ArgumentParser(prog="copilot")
@@ -172,12 +180,16 @@ def main(argv: list[str] | None = None) -> None:
     commands.add_parser("chat")
     logs_command = commands.add_parser("logs")
     logs_command.add_argument("--last", type=int, default=None)
+    triage_command = commands.add_parser("triage")
+    triage_command.add_argument("message")
     args = parser.parse_args(argv)
 
     if args.command == "chat":
         chat()
     elif args.command == "logs":
         logs(last=args.last)
+    elif args.command == "triage":
+        triage(args.message)
 
 
 if __name__ == "__main__":

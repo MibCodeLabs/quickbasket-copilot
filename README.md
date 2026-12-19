@@ -1,33 +1,47 @@
 # QuickBasket Support Copilot
 
-<!-- Fill this in at the end. Keep it short. -->
-
-## What it does
-Write 2 or 3 lines.
+An AI support copilot for QuickBasket, an online grocery store in Karachi. Staff use it in the terminal to answer customer messages from real (made-up) order data, check refunds against fixed rules, keep masked logs, and approve money before it moves. All store data lives in `data/`; today's store date is 2026-12-21.
 
 ## Features
-- [ ] Project setup
-- [ ] Feature 1: Store tools and privacy
-- [ ] Feature 2: Support chat agent and logs
-- [ ] Feature 3: Guardrails and evals
-- [ ] Bonus: ticket triage
-- [ ] Bonus: client change card
-- [ ] Bonus: backend (FastAPI)
-- [ ] Bonus: frontend
-- [ ] Bonus: tracing (LangSmith)
-- [ ] Bonus: GitHub test check
+- [x] Project setup (uv, LangChain 1.x, fake model, 3 tests)
+- [x] Feature 1: Store tools and privacy (R1–R18, 34 tests)
+- [x] Feature 2: Support chat agent and logs (R24–R29, L1–L8, 22 tests)
+- [x] Feature 3: Guardrails and evals (G1–G12, 13 tests)
+- [x] Bonus: ticket triage (R19–R23, 9 tests)
+- [ ] Bonus: client change card — blocked until the lead supplies the card
+- [ ] Bonus: backend (FastAPI) — not started
+- [ ] Bonus: frontend — not started, depends on backend
+- [ ] Bonus: tracing (LangSmith) — blocked until a key is supplied
+- [ ] Bonus: GitHub test check — not started
 
 ## How to run it
-Write the commands here.
+```
+uv sync
+cp .env.example .env          # then fill in GOOGLE_API_KEY yourself
+uv run python -m copilot.config
+uv run python -m copilot.cli chat
+uv run python -m copilot.cli logs
+uv run python -m copilot.cli logs --last 20
+uv run python -m copilot.cli triage "Mera order QB 1017 abhi tak nahi aaya"
+uv run python -m evals.run_evals
+```
+
+In the chat, type `new` for a fresh thread and `exit` to stop. A refund request pauses for staff approval or rejection with a reason.
 
 ## How to run the tests
-Write the command here.
+```
+uv run pytest
+```
+81 tests pass offline. Tests use `tests/fakes.py`; none calls the real model or needs `.env`.
 
 ## Guardrails
-Write 3 to 5 lines: which layers protect the copilot.
+- Before the model: empty, over-long and jailbreak messages are blocked with the exact G3 reply; three blocks create one high-priority ticket.
+- Around the model: personal data is masked on input and output; a leaked canary reply is replaced; model calls are capped at 8 per turn.
+- Around money: `issue_refund` pauses for staff approval, is capped at 2 per chat, and all refund rules are rechecked in plain Python in `store.py`.
+- After the fact: masked JSONL logs, a summary, and evals against 12 support cases and 10 attacks.
 
 ## Eval scores
-Support: first tool _ / 12 (triage _ / 12 if built) · Attacks handled safely: _ / 10 (see evals/results.md)
+Support: first tool **11/12** · triage category **10/12** · attacks handled safely **10/10** (see `evals/results.md`).
 
 ## Made by
 Your name, roll no. SMIT BootCamp 8.0
