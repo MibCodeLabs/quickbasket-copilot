@@ -38,7 +38,7 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 2 | Support chat agent and logs | `specs/02-agent-logs/` | `feature/02-agent-logs` | R24–R29, L1–L8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #5](https://github.com/MibCodeLabs/quickbasket-copilot/pull/5) | ✅ Done (PR #5 merged) |
 | 3 | Guardrails and evals | `specs/03-guardrails/` | `feature/03-guardrails` | G1–G12 | Done | ✓ | ✓ | ✓ | ✓ | [PR #6](https://github.com/MibCodeLabs/quickbasket-copilot/pull/6) | ✅ Done (PR #6 merged) |
 | 4 | Ticket triage (bonus 1) | `specs/04-triage/` | `bonus/triage` | R19–R23 | Checked | ✓ | ✓ | ☐ | ☐ | not open | ◐ Bonus started after #3 merged |
-| 5 | GitHub test check (bonus 6) | `specs/05-github-check/` | `bonus/github-check` | S8 | Checked | ☐ | ☐ | ☐ | ☐ | not open | ◐ Bonus started — must pass without a key |
+| 5 | GitHub test check (bonus 6) | `specs/05-github-check/` | `bonus/github-check` | S8 | Checked | ✓ | ☐ | ☐ | ☐ | not open | ◐ Bonus started — must pass without a key |
 | 6 | Backend API (bonus 3) | `specs/06-backend/` | `bonus/backend` | API contract in Part 8 of the assignment | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — ask before installing fastapi/uvicorn/httpx |
 | 7 | Frontend (bonus 4) | `specs/07-frontend/` | `bonus/frontend` | UI contract in Part 8 | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started — depends on #6 |
 | 8 | Tracing (bonus 5) | `specs/08-tracing/` | `bonus/tracing` | `.env.example` LangSmith settings | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ Blocked — needs your free LangSmith key and screenshots |
