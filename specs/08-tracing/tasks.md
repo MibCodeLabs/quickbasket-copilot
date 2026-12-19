@@ -12,5 +12,5 @@
 - [x] M8.1d: Write failing tracing tests | Files: tests/test_tracing.py | Done when: `uv run pytest` shows the new tests red, committed.
 - [x] M8.1e: Add tracing settings, thread metadata and flush | Files: .env.example, copilot/cli.py, copilot/api.py, README.md | Done when: tests green, no key in source, one trace per chat with thread ID.
 - [x] M8.1f: User confirms the two LangSmith screenshots (blocked attack, refund chat) | Done when: screenshots supplied for answer-sheet Part E.
-- [ ] M8.1g: PR, merge, update row 8 in main-spec.md | Done when: PR merged, progress updated per AGENTS.md §10.
+- [x] M8.1g: PR, merge, update row 8 in main-spec.md | Done when: PR #11 merged, progress carried per AGENTS.md §10.
 - [x] Last: confirm spec, plan, tasks and code agree | Done when: all tests green and no guardrail weakened.

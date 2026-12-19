@@ -21,3 +21,8 @@ dev = [
     "httpx>=0.29.0",
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+# Tests use the fake model. Do not let the LangSmith pytest plugin trace the
+# suite (it can emit 403s before .env settings are loaded).
+addopts = "-p no:langsmith_plugin"

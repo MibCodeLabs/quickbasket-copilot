@@ -1,7 +1,7 @@
 # Spec: Backend API (bonus 3)
 
 - Feature: 06 Backend API (Part 8 contract)
-- Status: Checked
+- Status: Done
 
 > A spec says WHAT and WHY. No code, file names or libraries here.
 

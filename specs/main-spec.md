@@ -41,9 +41,9 @@ Legend: ☐ Not started · ◐ In progress · ✅ Done (PR merged) · ⛔ Blocke
 | 5 | GitHub test check (bonus 6) | `specs/05-github-check/` | `bonus/github-check` | S8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #8](https://github.com/MibCodeLabs/quickbasket-copilot/pull/8) | ✅ Done (PR #8 merged) |
 | 6 | Backend API (bonus 3) | `specs/06-backend/` | `bonus/backend` | API contract in Part 8 of the assignment | Done | ✓ | ✓ | ✓ | ✓ | [PR #9](https://github.com/MibCodeLabs/quickbasket-copilot/pull/9) | ✅ Done (PR #9 merged) |
 | 7 | Frontend (bonus 4) | `specs/07-frontend/` | `bonus/frontend` | UI contract in Part 8 | Done | ✓ | ✓ | ✓ | ✓ | [PR #10](https://github.com/MibCodeLabs/quickbasket-copilot/pull/10) | ✅ Done (PR #10 merged) |
-| 8 | Tracing (bonus 5) | `specs/08-tracing/` | `bonus/tracing` | `.env.example` LangSmith settings | Checked | ✓ | ✓ | ✓ | ✓ | not open | ◐ Bonus started — key and screenshots supplied by user |
+| 8 | Tracing (bonus 5) | `specs/08-tracing/` | `bonus/tracing` | `.env.example` LangSmith settings | Done | ✓ | ✓ | ✓ | ✓ | [PR #11](https://github.com/MibCodeLabs/quickbasket-copilot/pull/11) | ✅ Done (PR #11 merged) |
 | 9 | Client change card (bonus 2) | `specs/09-change-card/` | `bonus/change-card` | rules from the card | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ⛔ Blocked — needs the changed-rules card from your lead |
-| 10 | README | repo root `README.md` | `docs/readme` | Part 9 of the assignment | ☐ | ☐ | ☐ | ☐ | ☐ | not open | ☐ Not started |
+| 10 | README | repo root `README.md` | `docs/readme` | Part 9 of the assignment | ✓ | ✓ | ✓ | ✓ | ✓ | not open | ◐ Docs PR in progress |
 
 Notes on the table:
 - **Hard dependencies — never start a row early:** row 0 must merge before row 1; rows 1 → 2 → 3 in order; every bonus (rows 4–9) starts only after row 3 is merged. Row 7 depends on row 6. Rows 8 and 9 are blocked on external inputs (your LangSmith key; your lead's changed-rules card) and stay ⛔ until provided — do not invent substitutes.
@@ -146,3 +146,4 @@ Tool inputs are fixed: `get_order(order_id)`, `find_products(query)`, `check_ref
 - 2026-12-19 (row 5): GitHub test check merged via [PR #8](https://github.com/MibCodeLabs/quickbasket-copilot/pull/8); progress carried into `main-spec.md` on `bonus/backend` per AGENTS.md §10.
 - 2026-12-19 (row 6): Backend API merged via [PR #9](https://github.com/MibCodeLabs/quickbasket-copilot/pull/9); progress carried into `main-spec.md` on `bonus/frontend` per AGENTS.md §10.
 - 2026-12-19 (row 7): Frontend merged via [PR #10](https://github.com/MibCodeLabs/quickbasket-copilot/pull/10); progress carried into `main-spec.md` on `bonus/tracing` per AGENTS.md §10.
+- 2026-12-19 (row 8): Tracing merged via [PR #11](https://github.com/MibCodeLabs/quickbasket-copilot/pull/11); progress carried into `main-spec.md` on `docs/readme` per AGENTS.md §10.

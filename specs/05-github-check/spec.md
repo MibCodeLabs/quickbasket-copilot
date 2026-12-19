@@ -1,7 +1,7 @@
 # Spec: GitHub test check (bonus 6)
 
 - Feature: 05 GitHub test check (S8)
-- Status: Checked
+- Status: Done
 
 > A spec says WHAT and WHY. No code, file names or libraries here.
 
